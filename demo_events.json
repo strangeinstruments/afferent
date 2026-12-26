@@ -1,0 +1,1008 @@
+{
+  "Constant/Repetitive": {
+    "summary": {
+      "file": "constant.kbtape",
+      "target": "python3 [constant]",
+      "frames": 265,
+      "pages": 9879,
+      "events": 3,
+      "reduction_pct": 98.9,
+      "process_ms": 24.19,
+      "event_counts": {
+        "ONSET": 1,
+        "RHYTHM_CHANGE": 1,
+        "HABITUATED": 1
+      }
+    },
+    "events": [
+      {
+        "seq": 1,
+        "t_sec": 0.069,
+        "frame": 0,
+        "kind": "ONSET",
+        "salience": 0.802,
+        "uncertainty": 0.85,
+        "evidence": {
+          "dirty_pages": 200,
+          "rate_pg_s": 3030.3,
+          "seq_frac": 0.0,
+          "entropy_norm": 0.997,
+          "minflt_per_s": 166.7
+        },
+        "baseline": {
+          "log_rate": 0.0,
+          "seq_frac": 0.0,
+          "entropy_norm": 0.0,
+          "turnover": 0.0
+        },
+        "note": "Page-write activity emerged from quiescence (cause not inferred)."
+      },
+      {
+        "seq": 2,
+        "t_sec": 0.278,
+        "frame": 3,
+        "kind": "RHYTHM_CHANGE",
+        "salience": 0.541,
+        "uncertainty": 0.85,
+        "evidence": {
+          "dirty_pages": 200,
+          "rate_pg_s": 2885.6,
+          "seq_frac": 0.0,
+          "d_seq": 0.0,
+          "entropy_norm": 0.997,
+          "d_entropy": 0.386,
+          "minflt_per_s": 166.7
+        },
+        "baseline": {
+          "log_rate": 4.889,
+          "seq_frac": 0.0,
+          "entropy_norm": 0.611,
+          "turnover": 0.172
+        },
+        "note": "Access geometry changed (sequentiality/spread) relative to adapted baseline."
+      },
+      {
+        "seq": 3,
+        "t_sec": 1.251,
+        "frame": 17,
+        "kind": "HABITUATED",
+        "salience": 0.167,
+        "uncertainty": 0.17,
+        "evidence": {
+          "stable_frames": 14,
+          "dirty_pages": 200,
+          "seq_frac": 0.0,
+          "turnover": 0.0
+        },
+        "baseline": {
+          "log_rate": 7.641,
+          "seq_frac": 0.0,
+          "entropy_norm": 0.957,
+          "turnover": 0.018
+        },
+        "note": "Repeated activity matches prediction; gain attenuated (stream recedes)."
+      }
+    ]
+  },
+  "Controlled (4-phase)": {
+    "summary": {
+      "file": "controlled.kbtape",
+      "target": "kb_ctrl",
+      "frames": 145,
+      "pages": 7169,
+      "events": 20,
+      "reduction_pct": 86.2,
+      "process_ms": 5.05,
+      "event_counts": {
+        "ONSET": 7,
+        "RHYTHM_CHANGE": 3,
+        "HABITUATED": 2,
+        "NOVELTY": 1,
+        "CESSATION": 7
+      }
+    },
+    "events": [
+      {
+        "seq": 1,
+        "t_sec": 0.068,
+        "frame": 0,
+        "kind": "ONSET",
+        "salience": 0.729,
+        "uncertainty": 0.85,
+        "evidence": {
+          "dirty_pages": 97,
+          "rate_pg_s": 1469.7,
+          "seq_frac": 0.99,
+          "entropy_norm": 0.014,
+          "minflt_per_s": 1469.7
+        },
+        "baseline": {
+          "log_rate": 0.0,
+          "seq_frac": 0.0,
+          "entropy_norm": 0.0,
+          "turnover": 0.0
+        },
+        "note": "Page-write activity emerged from quiescence (cause not inferred)."
+      },
+      {
+        "seq": 2,
+        "t_sec": 0.273,
+        "frame": 3,
+        "kind": "RHYTHM_CHANGE",
+        "salience": 0.547,
+        "uncertainty": 0.85,
+        "evidence": {
+          "dirty_pages": 193,
+          "rate_pg_s": 2838.0,
+          "seq_frac": 0.995,
+          "d_seq": 0.391,
+          "entropy_norm": 0.239,
+          "d_entropy": 0.179,
+          "minflt_per_s": 1909.2
+        },
+        "baseline": {
+          "log_rate": 4.456,
+          "seq_frac": 0.604,
+          "entropy_norm": 0.06,
+          "turnover": 0.611
+        },
+        "note": "Access geometry changed (sequentiality/spread) relative to adapted baseline."
+      },
+      {
+        "seq": 3,
+        "t_sec": 1.64,
+        "frame": 23,
+        "kind": "HABITUATED",
+        "salience": 0.1,
+        "uncertainty": 0.147,
+        "evidence": {
+          "stable_frames": 14,
+          "dirty_pages": 97,
+          "seq_frac": 0.99,
+          "turnover": 0.995
+        },
+        "baseline": {
+          "log_rate": 7.303,
+          "seq_frac": 0.974,
+          "entropy_norm": 0.137,
+          "turnover": 0.979
+        },
+        "note": "Repeated activity matches prediction; gain attenuated (stream recedes)."
+      },
+      {
+        "seq": 4,
+        "t_sec": 2.393,
+        "frame": 34,
+        "kind": "RHYTHM_CHANGE",
+        "salience": 1.0,
+        "uncertainty": 0.122,
+        "evidence": {
+          "dirty_pages": 189,
+          "rate_pg_s": 2755.3,
+          "seq_frac": 0.0,
+          "d_seq": -0.987,
+          "entropy_norm": 0.789,
+          "d_entropy": 0.674,
+          "minflt_per_s": 1984.0
+        },
+        "baseline": {
+          "log_rate": 7.347,
+          "seq_frac": 0.987,
+          "entropy_norm": 0.115,
+          "turnover": 0.992
+        },
+        "note": "Access geometry changed (sequentiality/spread) relative to adapted baseline."
+      },
+      {
+        "seq": 5,
+        "t_sec": 2.462,
+        "frame": 35,
+        "kind": "NOVELTY",
+        "salience": 0.941,
+        "uncertainty": 0.12,
+        "evidence": {
+          "dirty_pages": 95,
+          "rate_pg_s": 1382.8,
+          "z_rate": 0.53,
+          "z_seq": 1.71,
+          "z_ent": 1.61,
+          "minflt_per_s": 1820.6
+        },
+        "baseline": {
+          "log_rate": 7.492,
+          "seq_frac": 0.739,
+          "entropy_norm": 0.285,
+          "turnover": 0.984
+        },
+        "note": "Sustained cumulative departure from adapted baseline (CUSUM trigger)."
+      },
+      {
+        "seq": 6,
+        "t_sec": 4.38,
+        "frame": 63,
+        "kind": "HABITUATED",
+        "salience": 0.06,
+        "uncertainty": 0.12,
+        "evidence": {
+          "stable_frames": 14,
+          "dirty_pages": 94,
+          "seq_frac": 0.0,
+          "turnover": 0.978
+        },
+        "baseline": {
+          "log_rate": 7.367,
+          "seq_frac": 0.015,
+          "entropy_norm": 0.761,
+          "turnover": 0.981
+        },
+        "note": "Repeated activity matches prediction; gain attenuated (stream recedes)."
+      },
+      {
+        "seq": 7,
+        "t_sec": 5.133,
+        "frame": 74,
+        "kind": "RHYTHM_CHANGE",
+        "salience": 1.0,
+        "uncertainty": 0.12,
+        "evidence": {
+          "dirty_pages": 129,
+          "rate_pg_s": 1882.8,
+          "seq_frac": 0.992,
+          "d_seq": 0.982,
+          "entropy_norm": 0.259,
+          "d_entropy": -0.515,
+          "minflt_per_s": 1874.6
+        },
+        "baseline": {
+          "log_rate": 7.418,
+          "seq_frac": 0.01,
+          "entropy_norm": 0.774,
+          "turnover": 0.982
+        },
+        "note": "Access geometry changed (sequentiality/spread) relative to adapted baseline."
+      },
+      {
+        "seq": 8,
+        "t_sec": 5.339,
+        "frame": 77,
+        "kind": "CESSATION",
+        "salience": 0.55,
+        "uncertainty": 0.15,
+        "evidence": {
+          "idle_frames": 3,
+          "prev_log_rate": 7.449
+        },
+        "baseline": {
+          "log_rate": 7.449,
+          "seq_frac": 0.257,
+          "entropy_norm": 0.644,
+          "turnover": 0.982
+        },
+        "note": "Page-write activity subsided across 3 consecutive sweeps."
+      },
+      {
+        "seq": 9,
+        "t_sec": 5.407,
+        "frame": 78,
+        "kind": "ONSET",
+        "salience": 0.755,
+        "uncertainty": 0.12,
+        "evidence": {
+          "dirty_pages": 129,
+          "rate_pg_s": 1893.2,
+          "seq_frac": 0.992,
+          "entropy_norm": 0.259,
+          "minflt_per_s": 1036.5
+        },
+        "baseline": {
+          "log_rate": 7.449,
+          "seq_frac": 0.257,
+          "entropy_norm": 0.644,
+          "turnover": 0.982
+        },
+        "note": "Page-write activity emerged from quiescence (cause not inferred)."
+      },
+      {
+        "seq": 10,
+        "t_sec": 5.817,
+        "frame": 84,
+        "kind": "CESSATION",
+        "salience": 0.55,
+        "uncertainty": 0.15,
+        "evidence": {
+          "idle_frames": 3,
+          "prev_log_rate": 7.488
+        },
+        "baseline": {
+          "log_rate": 7.488,
+          "seq_frac": 0.555,
+          "entropy_norm": 0.488,
+          "turnover": 0.989
+        },
+        "note": "Page-write activity subsided across 3 consecutive sweeps."
+      },
+      {
+        "seq": 11,
+        "t_sec": 5.886,
+        "frame": 85,
+        "kind": "ONSET",
+        "salience": 0.754,
+        "uncertainty": 0.12,
+        "evidence": {
+          "dirty_pages": 129,
+          "rate_pg_s": 1883.5,
+          "seq_frac": 0.992,
+          "entropy_norm": 0.259,
+          "minflt_per_s": 812.5
+        },
+        "baseline": {
+          "log_rate": 7.488,
+          "seq_frac": 0.555,
+          "entropy_norm": 0.488,
+          "turnover": 0.989
+        },
+        "note": "Page-write activity emerged from quiescence (cause not inferred)."
+      },
+      {
+        "seq": 12,
+        "t_sec": 6.296,
+        "frame": 91,
+        "kind": "CESSATION",
+        "salience": 0.55,
+        "uncertainty": 0.15,
+        "evidence": {
+          "idle_frames": 3,
+          "prev_log_rate": 7.509
+        },
+        "baseline": {
+          "log_rate": 7.509,
+          "seq_frac": 0.732,
+          "entropy_norm": 0.395,
+          "turnover": 0.994
+        },
+        "note": "Page-write activity subsided across 3 consecutive sweeps."
+      },
+      {
+        "seq": 13,
+        "t_sec": 6.365,
+        "frame": 92,
+        "kind": "ONSET",
+        "salience": 0.754,
+        "uncertainty": 0.12,
+        "evidence": {
+          "dirty_pages": 129,
+          "rate_pg_s": 1885.4,
+          "seq_frac": 0.992,
+          "entropy_norm": 0.259,
+          "minflt_per_s": 794.1
+        },
+        "baseline": {
+          "log_rate": 7.509,
+          "seq_frac": 0.732,
+          "entropy_norm": 0.395,
+          "turnover": 0.994
+        },
+        "note": "Page-write activity emerged from quiescence (cause not inferred)."
+      },
+      {
+        "seq": 14,
+        "t_sec": 6.775,
+        "frame": 98,
+        "kind": "CESSATION",
+        "salience": 0.55,
+        "uncertainty": 0.15,
+        "evidence": {
+          "idle_frames": 3,
+          "prev_log_rate": 7.523
+        },
+        "baseline": {
+          "log_rate": 7.523,
+          "seq_frac": 0.837,
+          "entropy_norm": 0.34,
+          "turnover": 0.996
+        },
+        "note": "Page-write activity subsided across 3 consecutive sweeps."
+      },
+      {
+        "seq": 15,
+        "t_sec": 6.844,
+        "frame": 99,
+        "kind": "ONSET",
+        "salience": 0.754,
+        "uncertainty": 0.12,
+        "evidence": {
+          "dirty_pages": 129,
+          "rate_pg_s": 1880.1,
+          "seq_frac": 0.992,
+          "entropy_norm": 0.259,
+          "minflt_per_s": 792.5
+        },
+        "baseline": {
+          "log_rate": 7.523,
+          "seq_frac": 0.837,
+          "entropy_norm": 0.34,
+          "turnover": 0.996
+        },
+        "note": "Page-write activity emerged from quiescence (cause not inferred)."
+      },
+      {
+        "seq": 16,
+        "t_sec": 7.254,
+        "frame": 105,
+        "kind": "CESSATION",
+        "salience": 0.55,
+        "uncertainty": 0.15,
+        "evidence": {
+          "idle_frames": 3,
+          "prev_log_rate": 7.53
+        },
+        "baseline": {
+          "log_rate": 7.53,
+          "seq_frac": 0.9,
+          "entropy_norm": 0.307,
+          "turnover": 0.998
+        },
+        "note": "Page-write activity subsided across 3 consecutive sweeps."
+      },
+      {
+        "seq": 17,
+        "t_sec": 7.322,
+        "frame": 106,
+        "kind": "ONSET",
+        "salience": 0.754,
+        "uncertainty": 0.12,
+        "evidence": {
+          "dirty_pages": 129,
+          "rate_pg_s": 1888.1,
+          "seq_frac": 0.992,
+          "entropy_norm": 0.259,
+          "minflt_per_s": 792.4
+        },
+        "baseline": {
+          "log_rate": 7.53,
+          "seq_frac": 0.9,
+          "entropy_norm": 0.307,
+          "turnover": 0.998
+        },
+        "note": "Page-write activity emerged from quiescence (cause not inferred)."
+      },
+      {
+        "seq": 18,
+        "t_sec": 7.732,
+        "frame": 112,
+        "kind": "CESSATION",
+        "salience": 0.55,
+        "uncertainty": 0.15,
+        "evidence": {
+          "idle_frames": 3,
+          "prev_log_rate": 7.535
+        },
+        "baseline": {
+          "log_rate": 7.535,
+          "seq_frac": 0.937,
+          "entropy_norm": 0.288,
+          "turnover": 0.999
+        },
+        "note": "Page-write activity subsided across 3 consecutive sweeps."
+      },
+      {
+        "seq": 19,
+        "t_sec": 7.801,
+        "frame": 113,
+        "kind": "ONSET",
+        "salience": 0.754,
+        "uncertainty": 0.12,
+        "evidence": {
+          "dirty_pages": 129,
+          "rate_pg_s": 1884.3,
+          "seq_frac": 0.992,
+          "entropy_norm": 0.259,
+          "minflt_per_s": 792.4
+        },
+        "baseline": {
+          "log_rate": 7.535,
+          "seq_frac": 0.937,
+          "entropy_norm": 0.288,
+          "turnover": 0.999
+        },
+        "note": "Page-write activity emerged from quiescence (cause not inferred)."
+      },
+      {
+        "seq": 20,
+        "t_sec": 8.211,
+        "frame": 119,
+        "kind": "CESSATION",
+        "salience": 0.55,
+        "uncertainty": 0.15,
+        "evidence": {
+          "idle_frames": 3,
+          "prev_log_rate": 7.538
+        },
+        "baseline": {
+          "log_rate": 7.538,
+          "seq_frac": 0.96,
+          "entropy_norm": 0.276,
+          "turnover": 0.999
+        },
+        "note": "Page-write activity subsided across 3 consecutive sweeps."
+      }
+    ]
+  },
+  "Editor (nvim)": {
+    "summary": {
+      "file": "editor.kbtape",
+      "target": "nvim",
+      "frames": 104,
+      "pages": 4054,
+      "events": 4,
+      "reduction_pct": 96.2,
+      "process_ms": 9.47,
+      "event_counts": {
+        "ONSET": 1,
+        "RHYTHM_CHANGE": 1,
+        "SPATIAL_SHIFT": 2
+      }
+    },
+    "events": [
+      {
+        "seq": 1,
+        "t_sec": 0.067,
+        "frame": 0,
+        "kind": "ONSET",
+        "salience": 0.792,
+        "uncertainty": 0.85,
+        "evidence": {
+          "dirty_pages": 182,
+          "rate_pg_s": 2757.6,
+          "seq_frac": 0.896,
+          "entropy_norm": 0.358,
+          "minflt_per_s": 1424.2
+        },
+        "baseline": {
+          "log_rate": 0.0,
+          "seq_frac": 0.0,
+          "entropy_norm": 0.0,
+          "turnover": 0.0
+        },
+        "note": "Page-write activity emerged from quiescence (cause not inferred)."
+      },
+      {
+        "seq": 2,
+        "t_sec": 0.338,
+        "frame": 4,
+        "kind": "RHYTHM_CHANGE",
+        "salience": 0.593,
+        "uncertainty": 0.322,
+        "evidence": {
+          "dirty_pages": 181,
+          "rate_pg_s": 2681.9,
+          "seq_frac": 0.884,
+          "d_seq": 0.423,
+          "entropy_norm": 0.354,
+          "d_entropy": 0.084,
+          "minflt_per_s": 1460.1
+        },
+        "baseline": {
+          "log_rate": 4.862,
+          "seq_frac": 0.461,
+          "entropy_norm": 0.27,
+          "turnover": 0.296
+        },
+        "note": "Access geometry changed (sequentiality/spread) relative to adapted baseline."
+      },
+      {
+        "seq": 3,
+        "t_sec": 2.095,
+        "frame": 30,
+        "kind": "SPATIAL_SHIFT",
+        "salience": 0.726,
+        "uncertainty": 0.129,
+        "evidence": {
+          "dirty_pages": 377,
+          "rate_pg_s": 5560.2,
+          "turnover": 0.806,
+          "centroid": 0.583,
+          "minflt_per_s": 1396.3
+        },
+        "baseline": {
+          "log_rate": 7.282,
+          "seq_frac": 0.733,
+          "entropy_norm": 0.415,
+          "turnover": 0.36
+        },
+        "note": "Write rate stayed comparable while active page set jumped sharply."
+      },
+      {
+        "seq": 4,
+        "t_sec": 2.907,
+        "frame": 42,
+        "kind": "SPATIAL_SHIFT",
+        "salience": 0.763,
+        "uncertainty": 0.12,
+        "evidence": {
+          "dirty_pages": 72,
+          "rate_pg_s": 1062.1,
+          "turnover": 0.848,
+          "centroid": 0.366,
+          "minflt_per_s": 1338.7
+        },
+        "baseline": {
+          "log_rate": 7.568,
+          "seq_frac": 0.782,
+          "entropy_norm": 0.435,
+          "turnover": 0.441
+        },
+        "note": "Write rate stayed comparable while active page set jumped sharply."
+      }
+    ]
+  },
+  "Compiler (cc1plus)": {
+    "summary": {
+      "file": "compiler.kbtape",
+      "target": "cc1plus",
+      "frames": 112,
+      "pages": 96910,
+      "events": 7,
+      "reduction_pct": 93.8,
+      "process_ms": 646.47,
+      "event_counts": {
+        "ONSET": 1,
+        "RHYTHM_CHANGE": 3,
+        "SPATIAL_SHIFT": 2,
+        "HABITUATED": 1
+      }
+    },
+    "events": [
+      {
+        "seq": 1,
+        "t_sec": 0.071,
+        "frame": 0,
+        "kind": "ONSET",
+        "salience": 1.0,
+        "uncertainty": 0.85,
+        "evidence": {
+          "dirty_pages": 10696,
+          "rate_pg_s": 162060.6,
+          "seq_frac": 0.999,
+          "entropy_norm": 0.505,
+          "minflt_per_s": 25575.8
+        },
+        "baseline": {
+          "log_rate": 0.0,
+          "seq_frac": 0.0,
+          "entropy_norm": 0.0,
+          "turnover": 0.0
+        },
+        "note": "Page-write activity emerged from quiescence (cause not inferred)."
+      },
+      {
+        "seq": 2,
+        "t_sec": 0.289,
+        "frame": 3,
+        "kind": "RHYTHM_CHANGE",
+        "salience": 0.532,
+        "uncertainty": 0.85,
+        "evidence": {
+          "dirty_pages": 10233,
+          "rate_pg_s": 142324.2,
+          "seq_frac": 0.991,
+          "d_seq": 0.38,
+          "entropy_norm": 0.492,
+          "d_entropy": 0.185,
+          "minflt_per_s": 42538.2
+        },
+        "baseline": {
+          "log_rate": 7.306,
+          "seq_frac": 0.611,
+          "entropy_norm": 0.307,
+          "turnover": 0.195
+        },
+        "note": "Access geometry changed (sequentiality/spread) relative to adapted baseline."
+      },
+      {
+        "seq": 3,
+        "t_sec": 1.437,
+        "frame": 18,
+        "kind": "SPATIAL_SHIFT",
+        "salience": 0.88,
+        "uncertainty": 0.165,
+        "evidence": {
+          "dirty_pages": 3971,
+          "rate_pg_s": 50623.1,
+          "turnover": 0.978,
+          "centroid": 0.349,
+          "minflt_per_s": 33308.4
+        },
+        "baseline": {
+          "log_rate": 11.848,
+          "seq_frac": 0.958,
+          "entropy_norm": 0.582,
+          "turnover": 0.194
+        },
+        "note": "Write rate stayed comparable while active page set jumped sharply."
+      },
+      {
+        "seq": 4,
+        "t_sec": 5.337,
+        "frame": 63,
+        "kind": "HABITUATED",
+        "salience": 0.05,
+        "uncertainty": 0.12,
+        "evidence": {
+          "stable_frames": 14,
+          "dirty_pages": 30187,
+          "seq_frac": 0.918,
+          "turnover": 0.096
+        },
+        "baseline": {
+          "log_rate": 12.452,
+          "seq_frac": 0.955,
+          "entropy_norm": 0.732,
+          "turnover": 0.317
+        },
+        "note": "Repeated activity matches prediction; gain attenuated (stream recedes)."
+      },
+      {
+        "seq": 5,
+        "t_sec": 5.444,
+        "frame": 64,
+        "kind": "RHYTHM_CHANGE",
+        "salience": 0.657,
+        "uncertainty": 0.12,
+        "evidence": {
+          "dirty_pages": 9402,
+          "rate_pg_s": 93229.6,
+          "seq_frac": 0.48,
+          "d_seq": -0.469,
+          "entropy_norm": 0.861,
+          "d_entropy": 0.119,
+          "minflt_per_s": 109779.2
+        },
+        "baseline": {
+          "log_rate": 12.484,
+          "seq_frac": 0.949,
+          "entropy_norm": 0.742,
+          "turnover": 0.286
+        },
+        "note": "Access geometry changed (sequentiality/spread) relative to adapted baseline."
+      },
+      {
+        "seq": 6,
+        "t_sec": 5.541,
+        "frame": 65,
+        "kind": "SPATIAL_SHIFT",
+        "salience": 0.813,
+        "uncertainty": 0.12,
+        "evidence": {
+          "dirty_pages": 37035,
+          "rate_pg_s": 381153.1,
+          "turnover": 0.904,
+          "centroid": 0.275,
+          "minflt_per_s": 97895.5
+        },
+        "baseline": {
+          "log_rate": 12.222,
+          "seq_frac": 0.831,
+          "entropy_norm": 0.772,
+          "turnover": 0.398
+        },
+        "note": "Write rate stayed comparable while active page set jumped sharply."
+      },
+      {
+        "seq": 7,
+        "t_sec": 6.52,
+        "frame": 75,
+        "kind": "RHYTHM_CHANGE",
+        "salience": 0.48,
+        "uncertainty": 0.12,
+        "evidence": {
+          "dirty_pages": 3028,
+          "rate_pg_s": 43910.8,
+          "seq_frac": 0.561,
+          "d_seq": -0.343,
+          "entropy_norm": 0.734,
+          "d_entropy": 0.034,
+          "minflt_per_s": 46538.2
+        },
+        "baseline": {
+          "log_rate": 11.409,
+          "seq_frac": 0.903,
+          "entropy_norm": 0.7,
+          "turnover": 0.444
+        },
+        "note": "Access geometry changed (sequentiality/spread) relative to adapted baseline."
+      }
+    ]
+  },
+  "LLM (SmolLM2-135M)": {
+    "summary": {
+      "file": "llm_smollm2.kbtape",
+      "target": "python",
+      "frames": 98,
+      "pages": 87634,
+      "events": 8,
+      "reduction_pct": 91.8,
+      "process_ms": 43.09,
+      "event_counts": {
+        "ONSET": 3,
+        "RHYTHM_CHANGE": 1,
+        "SPATIAL_SHIFT": 1,
+        "CESSATION": 2,
+        "HABITUATED": 1
+      }
+    },
+    "events": [
+      {
+        "seq": 1,
+        "t_sec": 1.212,
+        "frame": 17,
+        "kind": "ONSET",
+        "salience": 0.974,
+        "uncertainty": 0.85,
+        "evidence": {
+          "dirty_pages": 1136,
+          "rate_pg_s": 16907.5,
+          "seq_frac": 0.95,
+          "entropy_norm": 0.24,
+          "minflt_per_s": 33712.1
+        },
+        "baseline": {
+          "log_rate": 0.0,
+          "seq_frac": 0.0,
+          "entropy_norm": 0.0,
+          "turnover": 0.0
+        },
+        "note": "Page-write activity emerged from quiescence (cause not inferred)."
+      },
+      {
+        "seq": 2,
+        "t_sec": 1.483,
+        "frame": 21,
+        "kind": "RHYTHM_CHANGE",
+        "salience": 1.0,
+        "uncertainty": 0.322,
+        "evidence": {
+          "dirty_pages": 72600,
+          "rate_pg_s": 1062838.8,
+          "seq_frac": 1.0,
+          "d_seq": 0.405,
+          "entropy_norm": 0.959,
+          "d_entropy": 0.803,
+          "minflt_per_s": 51308.7
+        },
+        "baseline": {
+          "log_rate": 6.384,
+          "seq_frac": 0.594,
+          "entropy_norm": 0.156,
+          "turnover": 0.256
+        },
+        "note": "Access geometry changed (sequentiality/spread) relative to adapted baseline."
+      },
+      {
+        "seq": 3,
+        "t_sec": 1.716,
+        "frame": 23,
+        "kind": "SPATIAL_SHIFT",
+        "salience": 0.9,
+        "uncertainty": 0.294,
+        "evidence": {
+          "dirty_pages": 6,
+          "rate_pg_s": 57.9,
+          "turnover": 1.0,
+          "centroid": 0.026,
+          "minflt_per_s": 29334.9
+        },
+        "baseline": {
+          "log_rate": 8.272,
+          "seq_frac": 0.696,
+          "entropy_norm": 0.359,
+          "turnover": 0.442
+        },
+        "note": "Write rate stayed comparable while active page set jumped sharply."
+      },
+      {
+        "seq": 4,
+        "t_sec": 2.121,
+        "frame": 27,
+        "kind": "CESSATION",
+        "salience": 0.55,
+        "uncertainty": 0.255,
+        "evidence": {
+          "idle_frames": 3,
+          "prev_log_rate": 7.89
+        },
+        "baseline": {
+          "log_rate": 7.89,
+          "seq_frac": 0.694,
+          "entropy_norm": 0.34,
+          "turnover": 0.621
+        },
+        "note": "Page-write activity subsided across 3 consecutive sweeps."
+      },
+      {
+        "seq": 5,
+        "t_sec": 3.396,
+        "frame": 40,
+        "kind": "ONSET",
+        "salience": 0.965,
+        "uncertainty": 0.255,
+        "evidence": {
+          "dirty_pages": 1504,
+          "rate_pg_s": 15569.3,
+          "seq_frac": 0.745,
+          "entropy_norm": 0.511,
+          "minflt_per_s": 27004.5
+        },
+        "baseline": {
+          "log_rate": 7.89,
+          "seq_frac": 0.694,
+          "entropy_norm": 0.34,
+          "turnover": 0.621
+        },
+        "note": "Page-write activity emerged from quiescence (cause not inferred)."
+      },
+      {
+        "seq": 6,
+        "t_sec": 5.27,
+        "frame": 54,
+        "kind": "HABITUATED",
+        "salience": 0.167,
+        "uncertainty": 0.154,
+        "evidence": {
+          "stable_frames": 14,
+          "dirty_pages": 2097,
+          "seq_frac": 0.843,
+          "turnover": 0.019
+        },
+        "baseline": {
+          "log_rate": 9.511,
+          "seq_frac": 0.835,
+          "entropy_norm": 0.457,
+          "turnover": 0.158
+        },
+        "note": "Repeated activity matches prediction; gain attenuated (stream recedes)."
+      },
+      {
+        "seq": 7,
+        "t_sec": 7.91,
+        "frame": 78,
+        "kind": "CESSATION",
+        "salience": 0.55,
+        "uncertainty": 0.15,
+        "evidence": {
+          "idle_frames": 3,
+          "prev_log_rate": 9.789
+        },
+        "baseline": {
+          "log_rate": 9.789,
+          "seq_frac": 0.842,
+          "entropy_norm": 0.477,
+          "turnover": 0.073
+        },
+        "note": "Page-write activity subsided across 3 consecutive sweeps."
+      },
+      {
+        "seq": 8,
+        "t_sec": 9.778,
+        "frame": 97,
+        "kind": "ONSET",
+        "salience": 1.0,
+        "uncertainty": 0.12,
+        "evidence": {
+          "dirty_pages": 3641,
+          "rate_pg_s": 41559.3,
+          "seq_frac": 0.86,
+          "entropy_norm": 0.544,
+          "minflt_per_s": 17948.6
+        },
+        "baseline": {
+          "log_rate": 9.789,
+          "seq_frac": 0.842,
+          "entropy_norm": 0.477,
+          "turnover": 0.073
+        },
+        "note": "Page-write activity emerged from quiescence (cause not inferred)."
+      }
+    ]
+  }
+}
