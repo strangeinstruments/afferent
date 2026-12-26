@@ -1,0 +1,3887 @@
+{
+  "corpus": {
+    "regular_periodic": {
+      "events": [
+        {
+          "seq": 1,
+          "t_sec": 0.528,
+          "frame": 8,
+          "kind": "ONSET",
+          "salience": 0.688,
+          "measurement_uncertainty": 0.487,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "dirty_pages": 64,
+            "rate_pg_s": 969.7,
+            "seq_frac": 1.0,
+            "entropy_norm": 0.091,
+            "burst_thr_pg": 6.0,
+            "minflt_per_s": 0.0
+          },
+          "baseline": {
+            "log_rate": 0.0,
+            "seq_frac": 0.0,
+            "entropy_norm": 0.0,
+            "turnover": 0.0,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst emerged above adaptive background."
+        },
+        {
+          "seq": 2,
+          "t_sec": 0.726,
+          "frame": 11,
+          "kind": "CESSATION",
+          "salience": 0.5,
+          "measurement_uncertainty": 0.95,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "idle_frames": 3,
+            "prev_log_rate": 1.926
+          },
+          "baseline": {
+            "log_rate": 1.926,
+            "seq_frac": 0.28,
+            "entropy_norm": 0.025,
+            "turnover": 0.28,
+            "bg_median_pg": 0.0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst returned to adaptive background across 3 sweeps."
+        },
+        {
+          "seq": 3,
+          "t_sec": 0.99,
+          "frame": 15,
+          "kind": "ONSET",
+          "salience": 0.688,
+          "measurement_uncertainty": 0.385,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "dirty_pages": 64,
+            "rate_pg_s": 969.7,
+            "seq_frac": 1.0,
+            "entropy_norm": 0.091,
+            "burst_thr_pg": 6.0,
+            "minflt_per_s": 0.0
+          },
+          "baseline": {
+            "log_rate": 1.926,
+            "seq_frac": 0.28,
+            "entropy_norm": 0.025,
+            "turnover": 0.28,
+            "bg_median_pg": 0.0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst emerged above adaptive background."
+        },
+        {
+          "seq": 4,
+          "t_sec": 1.188,
+          "frame": 18,
+          "kind": "CESSATION",
+          "salience": 0.5,
+          "measurement_uncertainty": 0.95,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "idle_frames": 3,
+            "prev_log_rate": 3.312
+          },
+          "baseline": {
+            "log_rate": 3.312,
+            "seq_frac": 0.482,
+            "entropy_norm": 0.044,
+            "turnover": 0.482,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst returned to adaptive background across 3 sweeps."
+        },
+        {
+          "seq": 5,
+          "t_sec": 1.518,
+          "frame": 23,
+          "kind": "ONSET",
+          "salience": 0.688,
+          "measurement_uncertainty": 0.34,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "dirty_pages": 64,
+            "rate_pg_s": 969.7,
+            "seq_frac": 1.0,
+            "entropy_norm": 0.091,
+            "burst_thr_pg": 6.0,
+            "minflt_per_s": 0.0
+          },
+          "baseline": {
+            "log_rate": 3.312,
+            "seq_frac": 0.482,
+            "entropy_norm": 0.044,
+            "turnover": 0.482,
+            "bg_median_pg": 0.0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst emerged above adaptive background."
+        },
+        {
+          "seq": 6,
+          "t_sec": 1.716,
+          "frame": 26,
+          "kind": "CESSATION",
+          "salience": 0.5,
+          "measurement_uncertainty": 0.95,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "idle_frames": 3,
+            "prev_log_rate": 4.311
+          },
+          "baseline": {
+            "log_rate": 4.311,
+            "seq_frac": 0.627,
+            "entropy_norm": 0.057,
+            "turnover": 0.627,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst returned to adaptive background across 3 sweeps."
+        },
+        {
+          "seq": 7,
+          "t_sec": 1.98,
+          "frame": 30,
+          "kind": "ONSET",
+          "salience": 0.688,
+          "measurement_uncertainty": 0.312,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "dirty_pages": 64,
+            "rate_pg_s": 969.7,
+            "seq_frac": 1.0,
+            "entropy_norm": 0.091,
+            "burst_thr_pg": 6.0,
+            "minflt_per_s": 0.0
+          },
+          "baseline": {
+            "log_rate": 4.311,
+            "seq_frac": 0.627,
+            "entropy_norm": 0.057,
+            "turnover": 0.627,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst emerged above adaptive background."
+        },
+        {
+          "seq": 8,
+          "t_sec": 2.178,
+          "frame": 33,
+          "kind": "CESSATION",
+          "salience": 0.5,
+          "measurement_uncertainty": 0.95,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "idle_frames": 3,
+            "prev_log_rate": 5.03
+          },
+          "baseline": {
+            "log_rate": 5.03,
+            "seq_frac": 0.731,
+            "entropy_norm": 0.066,
+            "turnover": 0.731,
+            "bg_median_pg": 0.0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst returned to adaptive background across 3 sweeps."
+        },
+        {
+          "seq": 9,
+          "t_sec": 2.508,
+          "frame": 38,
+          "kind": "ONSET",
+          "salience": 0.688,
+          "measurement_uncertainty": 0.294,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "dirty_pages": 64,
+            "rate_pg_s": 969.7,
+            "seq_frac": 1.0,
+            "entropy_norm": 0.091,
+            "burst_thr_pg": 6.0,
+            "minflt_per_s": 0.0
+          },
+          "baseline": {
+            "log_rate": 5.03,
+            "seq_frac": 0.731,
+            "entropy_norm": 0.066,
+            "turnover": 0.731,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst emerged above adaptive background."
+        },
+        {
+          "seq": 10,
+          "t_sec": 2.706,
+          "frame": 41,
+          "kind": "CESSATION",
+          "salience": 0.5,
+          "measurement_uncertainty": 0.95,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "idle_frames": 3,
+            "prev_log_rate": 5.547
+          },
+          "baseline": {
+            "log_rate": 5.547,
+            "seq_frac": 0.807,
+            "entropy_norm": 0.073,
+            "turnover": 0.807,
+            "bg_median_pg": 0.0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst returned to adaptive background across 3 sweeps."
+        },
+        {
+          "seq": 11,
+          "t_sec": 2.97,
+          "frame": 45,
+          "kind": "PERIODIC_LOCK",
+          "salience": 0.934,
+          "measurement_uncertainty": 0.28,
+          "interpretation_uncertainty": 0.08,
+          "evidence": {
+            "expected_period_s": 0.488,
+            "timing_std_s": 0.032,
+            "cv": 0.066,
+            "intervals": 5
+          },
+          "baseline": {
+            "log_rate": 5.547,
+            "seq_frac": 0.807,
+            "entropy_norm": 0.073,
+            "turnover": 0.807,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0,
+            "expected_period_s": 0.488,
+            "period_std_s": 0.032
+          },
+          "note": "Recurring burst rhythm established; matching bursts will recede."
+        },
+        {
+          "seq": 12,
+          "t_sec": 2.97,
+          "frame": 45,
+          "kind": "ONSET",
+          "salience": 0.688,
+          "measurement_uncertainty": 0.28,
+          "interpretation_uncertainty": 0.08,
+          "evidence": {
+            "dirty_pages": 64,
+            "rate_pg_s": 969.7,
+            "seq_frac": 1.0,
+            "entropy_norm": 0.091,
+            "burst_thr_pg": 6.0,
+            "minflt_per_s": 0.0
+          },
+          "baseline": {
+            "log_rate": 5.547,
+            "seq_frac": 0.807,
+            "entropy_norm": 0.073,
+            "turnover": 0.807,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0,
+            "expected_period_s": 0.488,
+            "period_std_s": 0.032
+          },
+          "note": "Activity burst emerged above adaptive background."
+        }
+      ],
+      "suppressed": 16,
+      "raw_active": 22,
+      "rate_alerts": 13,
+      "naive": {
+        "locked": true,
+        "breaks": 0
+      }
+    },
+    "missing_single_beat": {
+      "events": [
+        {
+          "seq": 1,
+          "t_sec": 0.528,
+          "frame": 8,
+          "kind": "ONSET",
+          "salience": 0.688,
+          "measurement_uncertainty": 0.487,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "dirty_pages": 64,
+            "rate_pg_s": 969.7,
+            "seq_frac": 1.0,
+            "entropy_norm": 0.091,
+            "burst_thr_pg": 6.0,
+            "minflt_per_s": 0.0
+          },
+          "baseline": {
+            "log_rate": 0.0,
+            "seq_frac": 0.0,
+            "entropy_norm": 0.0,
+            "turnover": 0.0,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst emerged above adaptive background."
+        },
+        {
+          "seq": 2,
+          "t_sec": 0.726,
+          "frame": 11,
+          "kind": "CESSATION",
+          "salience": 0.5,
+          "measurement_uncertainty": 0.95,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "idle_frames": 3,
+            "prev_log_rate": 1.926
+          },
+          "baseline": {
+            "log_rate": 1.926,
+            "seq_frac": 0.28,
+            "entropy_norm": 0.025,
+            "turnover": 0.28,
+            "bg_median_pg": 0.0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst returned to adaptive background across 3 sweeps."
+        },
+        {
+          "seq": 3,
+          "t_sec": 0.99,
+          "frame": 15,
+          "kind": "ONSET",
+          "salience": 0.688,
+          "measurement_uncertainty": 0.385,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "dirty_pages": 64,
+            "rate_pg_s": 969.7,
+            "seq_frac": 1.0,
+            "entropy_norm": 0.091,
+            "burst_thr_pg": 6.0,
+            "minflt_per_s": 0.0
+          },
+          "baseline": {
+            "log_rate": 1.926,
+            "seq_frac": 0.28,
+            "entropy_norm": 0.025,
+            "turnover": 0.28,
+            "bg_median_pg": 0.0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst emerged above adaptive background."
+        },
+        {
+          "seq": 4,
+          "t_sec": 1.188,
+          "frame": 18,
+          "kind": "CESSATION",
+          "salience": 0.5,
+          "measurement_uncertainty": 0.95,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "idle_frames": 3,
+            "prev_log_rate": 3.312
+          },
+          "baseline": {
+            "log_rate": 3.312,
+            "seq_frac": 0.482,
+            "entropy_norm": 0.044,
+            "turnover": 0.482,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst returned to adaptive background across 3 sweeps."
+        },
+        {
+          "seq": 5,
+          "t_sec": 1.518,
+          "frame": 23,
+          "kind": "ONSET",
+          "salience": 0.688,
+          "measurement_uncertainty": 0.34,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "dirty_pages": 64,
+            "rate_pg_s": 969.7,
+            "seq_frac": 1.0,
+            "entropy_norm": 0.091,
+            "burst_thr_pg": 6.0,
+            "minflt_per_s": 0.0
+          },
+          "baseline": {
+            "log_rate": 3.312,
+            "seq_frac": 0.482,
+            "entropy_norm": 0.044,
+            "turnover": 0.482,
+            "bg_median_pg": 0.0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst emerged above adaptive background."
+        },
+        {
+          "seq": 6,
+          "t_sec": 1.716,
+          "frame": 26,
+          "kind": "CESSATION",
+          "salience": 0.5,
+          "measurement_uncertainty": 0.95,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "idle_frames": 3,
+            "prev_log_rate": 4.311
+          },
+          "baseline": {
+            "log_rate": 4.311,
+            "seq_frac": 0.627,
+            "entropy_norm": 0.057,
+            "turnover": 0.627,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst returned to adaptive background across 3 sweeps."
+        },
+        {
+          "seq": 7,
+          "t_sec": 1.98,
+          "frame": 30,
+          "kind": "ONSET",
+          "salience": 0.688,
+          "measurement_uncertainty": 0.312,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "dirty_pages": 64,
+            "rate_pg_s": 969.7,
+            "seq_frac": 1.0,
+            "entropy_norm": 0.091,
+            "burst_thr_pg": 6.0,
+            "minflt_per_s": 0.0
+          },
+          "baseline": {
+            "log_rate": 4.311,
+            "seq_frac": 0.627,
+            "entropy_norm": 0.057,
+            "turnover": 0.627,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst emerged above adaptive background."
+        },
+        {
+          "seq": 8,
+          "t_sec": 2.178,
+          "frame": 33,
+          "kind": "CESSATION",
+          "salience": 0.5,
+          "measurement_uncertainty": 0.95,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "idle_frames": 3,
+            "prev_log_rate": 5.03
+          },
+          "baseline": {
+            "log_rate": 5.03,
+            "seq_frac": 0.731,
+            "entropy_norm": 0.066,
+            "turnover": 0.731,
+            "bg_median_pg": 0.0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst returned to adaptive background across 3 sweeps."
+        },
+        {
+          "seq": 9,
+          "t_sec": 2.508,
+          "frame": 38,
+          "kind": "ONSET",
+          "salience": 0.688,
+          "measurement_uncertainty": 0.294,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "dirty_pages": 64,
+            "rate_pg_s": 969.7,
+            "seq_frac": 1.0,
+            "entropy_norm": 0.091,
+            "burst_thr_pg": 6.0,
+            "minflt_per_s": 0.0
+          },
+          "baseline": {
+            "log_rate": 5.03,
+            "seq_frac": 0.731,
+            "entropy_norm": 0.066,
+            "turnover": 0.731,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst emerged above adaptive background."
+        },
+        {
+          "seq": 10,
+          "t_sec": 2.706,
+          "frame": 41,
+          "kind": "CESSATION",
+          "salience": 0.5,
+          "measurement_uncertainty": 0.95,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "idle_frames": 3,
+            "prev_log_rate": 5.547
+          },
+          "baseline": {
+            "log_rate": 5.547,
+            "seq_frac": 0.807,
+            "entropy_norm": 0.073,
+            "turnover": 0.807,
+            "bg_median_pg": 0.0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst returned to adaptive background across 3 sweeps."
+        },
+        {
+          "seq": 11,
+          "t_sec": 2.97,
+          "frame": 45,
+          "kind": "PERIODIC_LOCK",
+          "salience": 0.934,
+          "measurement_uncertainty": 0.28,
+          "interpretation_uncertainty": 0.08,
+          "evidence": {
+            "expected_period_s": 0.488,
+            "timing_std_s": 0.032,
+            "cv": 0.066,
+            "intervals": 5
+          },
+          "baseline": {
+            "log_rate": 5.547,
+            "seq_frac": 0.807,
+            "entropy_norm": 0.073,
+            "turnover": 0.807,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0,
+            "expected_period_s": 0.488,
+            "period_std_s": 0.032
+          },
+          "note": "Recurring burst rhythm established; matching bursts will recede."
+        },
+        {
+          "seq": 12,
+          "t_sec": 2.97,
+          "frame": 45,
+          "kind": "ONSET",
+          "salience": 0.688,
+          "measurement_uncertainty": 0.28,
+          "interpretation_uncertainty": 0.08,
+          "evidence": {
+            "dirty_pages": 64,
+            "rate_pg_s": 969.7,
+            "seq_frac": 1.0,
+            "entropy_norm": 0.091,
+            "burst_thr_pg": 6.0,
+            "minflt_per_s": 0.0
+          },
+          "baseline": {
+            "log_rate": 5.547,
+            "seq_frac": 0.807,
+            "entropy_norm": 0.073,
+            "turnover": 0.807,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0,
+            "expected_period_s": 0.488,
+            "period_std_s": 0.032
+          },
+          "note": "Activity burst emerged above adaptive background."
+        },
+        {
+          "seq": 13,
+          "t_sec": 4.224,
+          "frame": 64,
+          "kind": "MISSING_BEAT",
+          "salience": 0.86,
+          "measurement_uncertainty": 0.95,
+          "interpretation_uncertainty": 0.273,
+          "evidence": {
+            "expected_t_s": 3.991,
+            "overdue_s": 0.233,
+            "expected_period_s": 0.493,
+            "timing_std_s": 0.032,
+            "missed_count": 1,
+            "hypotheses": [
+              "missing_beat",
+              "period_change",
+              "cessation"
+            ]
+          },
+          "baseline": {
+            "log_rate": 6.188,
+            "seq_frac": 0.9,
+            "entropy_norm": 0.082,
+            "turnover": 0.9,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0,
+            "expected_period_s": 0.493,
+            "period_std_s": 0.032
+          },
+          "note": "Expected activity burst failed to arrive (absence event; cause still ambiguous)."
+        },
+        {
+          "seq": 14,
+          "t_sec": 4.488,
+          "frame": 68,
+          "kind": "AMBIGUOUS_GAP",
+          "salience": 0.68,
+          "measurement_uncertainty": 0.261,
+          "interpretation_uncertainty": 0.403,
+          "evidence": {
+            "observed_ioi_s": 0.99,
+            "expected_period_s": 0.493,
+            "ratio": 2.007,
+            "hypotheses": [
+              "temporary_interruption",
+              "period_doubling"
+            ]
+          },
+          "baseline": {
+            "log_rate": 6.188,
+            "seq_frac": 0.9,
+            "entropy_norm": 0.082,
+            "turnover": 0.9,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0,
+            "expected_period_s": 0.493,
+            "period_std_s": 0.032
+          },
+          "note": "Interval departed from locked rhythm; awaiting next beat to distinguish interruption vs period change."
+        },
+        {
+          "seq": 15,
+          "t_sec": 5.016,
+          "frame": 76,
+          "kind": "RECOVERY",
+          "salience": 0.78,
+          "measurement_uncertainty": 0.254,
+          "interpretation_uncertainty": 0.08,
+          "evidence": {
+            "resolved_from": "temporary_interruption",
+            "observed_ioi_s": 0.528,
+            "expected_period_s": 0.493,
+            "missed_before": 1
+          },
+          "baseline": {
+            "log_rate": 6.381,
+            "seq_frac": 0.928,
+            "entropy_norm": 0.084,
+            "turnover": 0.928,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0,
+            "expected_period_s": 0.493,
+            "period_std_s": 0.032
+          },
+          "note": "Competing hypotheses resolved: original rhythm resumed after temporary interruption."
+        }
+      ],
+      "suppressed": 13,
+      "raw_active": 21,
+      "rate_alerts": 13,
+      "naive": {
+        "locked": true,
+        "breaks": 1
+      }
+    },
+    "period_doubling": {
+      "events": [
+        {
+          "seq": 1,
+          "t_sec": 0.396,
+          "frame": 6,
+          "kind": "ONSET",
+          "salience": 0.688,
+          "measurement_uncertainty": 0.487,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "dirty_pages": 64,
+            "rate_pg_s": 969.7,
+            "seq_frac": 1.0,
+            "entropy_norm": 0.091,
+            "burst_thr_pg": 6.0,
+            "minflt_per_s": 0.0
+          },
+          "baseline": {
+            "log_rate": 0.0,
+            "seq_frac": 0.0,
+            "entropy_norm": 0.0,
+            "turnover": 0.0,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst emerged above adaptive background."
+        },
+        {
+          "seq": 2,
+          "t_sec": 0.594,
+          "frame": 9,
+          "kind": "CESSATION",
+          "salience": 0.5,
+          "measurement_uncertainty": 0.95,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "idle_frames": 3,
+            "prev_log_rate": 1.926
+          },
+          "baseline": {
+            "log_rate": 1.926,
+            "seq_frac": 0.28,
+            "entropy_norm": 0.025,
+            "turnover": 0.28,
+            "bg_median_pg": 0.0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst returned to adaptive background across 3 sweeps."
+        },
+        {
+          "seq": 3,
+          "t_sec": 0.792,
+          "frame": 12,
+          "kind": "ONSET",
+          "salience": 0.688,
+          "measurement_uncertainty": 0.385,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "dirty_pages": 64,
+            "rate_pg_s": 969.7,
+            "seq_frac": 1.0,
+            "entropy_norm": 0.091,
+            "burst_thr_pg": 6.0,
+            "minflt_per_s": 0.0
+          },
+          "baseline": {
+            "log_rate": 1.926,
+            "seq_frac": 0.28,
+            "entropy_norm": 0.025,
+            "turnover": 0.28,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst emerged above adaptive background."
+        },
+        {
+          "seq": 4,
+          "t_sec": 0.99,
+          "frame": 15,
+          "kind": "CESSATION",
+          "salience": 0.5,
+          "measurement_uncertainty": 0.95,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "idle_frames": 3,
+            "prev_log_rate": 3.312
+          },
+          "baseline": {
+            "log_rate": 3.312,
+            "seq_frac": 0.482,
+            "entropy_norm": 0.044,
+            "turnover": 0.482,
+            "bg_median_pg": 0.0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst returned to adaptive background across 3 sweeps."
+        },
+        {
+          "seq": 5,
+          "t_sec": 1.188,
+          "frame": 18,
+          "kind": "ONSET",
+          "salience": 0.688,
+          "measurement_uncertainty": 0.34,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "dirty_pages": 64,
+            "rate_pg_s": 969.7,
+            "seq_frac": 1.0,
+            "entropy_norm": 0.091,
+            "burst_thr_pg": 6.0,
+            "minflt_per_s": 0.0
+          },
+          "baseline": {
+            "log_rate": 3.312,
+            "seq_frac": 0.482,
+            "entropy_norm": 0.044,
+            "turnover": 0.482,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst emerged above adaptive background."
+        },
+        {
+          "seq": 6,
+          "t_sec": 1.386,
+          "frame": 21,
+          "kind": "CESSATION",
+          "salience": 0.5,
+          "measurement_uncertainty": 0.95,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "idle_frames": 3,
+            "prev_log_rate": 4.311
+          },
+          "baseline": {
+            "log_rate": 4.311,
+            "seq_frac": 0.627,
+            "entropy_norm": 0.057,
+            "turnover": 0.627,
+            "bg_median_pg": 0.0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst returned to adaptive background across 3 sweeps."
+        },
+        {
+          "seq": 7,
+          "t_sec": 1.584,
+          "frame": 24,
+          "kind": "ONSET",
+          "salience": 0.688,
+          "measurement_uncertainty": 0.312,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "dirty_pages": 64,
+            "rate_pg_s": 969.7,
+            "seq_frac": 1.0,
+            "entropy_norm": 0.091,
+            "burst_thr_pg": 6.0,
+            "minflt_per_s": 0.0
+          },
+          "baseline": {
+            "log_rate": 4.311,
+            "seq_frac": 0.627,
+            "entropy_norm": 0.057,
+            "turnover": 0.627,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst emerged above adaptive background."
+        },
+        {
+          "seq": 8,
+          "t_sec": 1.782,
+          "frame": 27,
+          "kind": "CESSATION",
+          "salience": 0.5,
+          "measurement_uncertainty": 0.95,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "idle_frames": 3,
+            "prev_log_rate": 5.03
+          },
+          "baseline": {
+            "log_rate": 5.03,
+            "seq_frac": 0.731,
+            "entropy_norm": 0.066,
+            "turnover": 0.731,
+            "bg_median_pg": 0.0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst returned to adaptive background across 3 sweeps."
+        },
+        {
+          "seq": 9,
+          "t_sec": 1.98,
+          "frame": 30,
+          "kind": "ONSET",
+          "salience": 0.688,
+          "measurement_uncertainty": 0.294,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "dirty_pages": 64,
+            "rate_pg_s": 969.7,
+            "seq_frac": 1.0,
+            "entropy_norm": 0.091,
+            "burst_thr_pg": 6.0,
+            "minflt_per_s": 0.0
+          },
+          "baseline": {
+            "log_rate": 5.03,
+            "seq_frac": 0.731,
+            "entropy_norm": 0.066,
+            "turnover": 0.731,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst emerged above adaptive background."
+        },
+        {
+          "seq": 10,
+          "t_sec": 2.178,
+          "frame": 33,
+          "kind": "CESSATION",
+          "salience": 0.5,
+          "measurement_uncertainty": 0.95,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "idle_frames": 3,
+            "prev_log_rate": 5.547
+          },
+          "baseline": {
+            "log_rate": 5.547,
+            "seq_frac": 0.807,
+            "entropy_norm": 0.073,
+            "turnover": 0.807,
+            "bg_median_pg": 0.0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst returned to adaptive background across 3 sweeps."
+        },
+        {
+          "seq": 11,
+          "t_sec": 2.376,
+          "frame": 36,
+          "kind": "PERIODIC_LOCK",
+          "salience": 1.0,
+          "measurement_uncertainty": 0.28,
+          "interpretation_uncertainty": 0.08,
+          "evidence": {
+            "expected_period_s": 0.396,
+            "timing_std_s": 0.0,
+            "cv": 0.0,
+            "intervals": 5
+          },
+          "baseline": {
+            "log_rate": 5.547,
+            "seq_frac": 0.807,
+            "entropy_norm": 0.073,
+            "turnover": 0.807,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0,
+            "expected_period_s": 0.396,
+            "period_std_s": 0.015
+          },
+          "note": "Recurring burst rhythm established; matching bursts will recede."
+        },
+        {
+          "seq": 12,
+          "t_sec": 2.376,
+          "frame": 36,
+          "kind": "ONSET",
+          "salience": 0.688,
+          "measurement_uncertainty": 0.28,
+          "interpretation_uncertainty": 0.08,
+          "evidence": {
+            "dirty_pages": 64,
+            "rate_pg_s": 969.7,
+            "seq_frac": 1.0,
+            "entropy_norm": 0.091,
+            "burst_thr_pg": 6.0,
+            "minflt_per_s": 0.0
+          },
+          "baseline": {
+            "log_rate": 5.547,
+            "seq_frac": 0.807,
+            "entropy_norm": 0.073,
+            "turnover": 0.807,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0,
+            "expected_period_s": 0.396,
+            "period_std_s": 0.015
+          },
+          "note": "Activity burst emerged above adaptive background."
+        },
+        {
+          "seq": 13,
+          "t_sec": 3.762,
+          "frame": 57,
+          "kind": "MISSING_BEAT",
+          "salience": 0.86,
+          "measurement_uncertainty": 0.95,
+          "interpretation_uncertainty": 0.22,
+          "evidence": {
+            "expected_t_s": 3.564,
+            "overdue_s": 0.198,
+            "expected_period_s": 0.396,
+            "timing_std_s": 0.015,
+            "missed_count": 1,
+            "hypotheses": [
+              "missing_beat",
+              "period_change",
+              "cessation"
+            ]
+          },
+          "baseline": {
+            "log_rate": 6.381,
+            "seq_frac": 0.928,
+            "entropy_norm": 0.084,
+            "turnover": 0.928,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0,
+            "expected_period_s": 0.396,
+            "period_std_s": 0.015
+          },
+          "note": "Expected activity burst failed to arrive (absence event; cause still ambiguous)."
+        },
+        {
+          "seq": 14,
+          "t_sec": 4.026,
+          "frame": 61,
+          "kind": "AMBIGUOUS_GAP",
+          "salience": 0.68,
+          "measurement_uncertainty": 0.254,
+          "interpretation_uncertainty": 0.35,
+          "evidence": {
+            "observed_ioi_s": 0.858,
+            "expected_period_s": 0.396,
+            "ratio": 2.167,
+            "hypotheses": [
+              "temporary_interruption",
+              "period_doubling"
+            ]
+          },
+          "baseline": {
+            "log_rate": 6.381,
+            "seq_frac": 0.928,
+            "entropy_norm": 0.084,
+            "turnover": 0.928,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0,
+            "expected_period_s": 0.396,
+            "period_std_s": 0.015
+          },
+          "note": "Interval departed from locked rhythm; awaiting next beat to distinguish interruption vs period change."
+        },
+        {
+          "seq": 15,
+          "t_sec": 4.818,
+          "frame": 73,
+          "kind": "RHYTHM_BREAK",
+          "salience": 1.0,
+          "measurement_uncertainty": 0.248,
+          "interpretation_uncertainty": 0.08,
+          "evidence": {
+            "resolved_from": "period_doubling",
+            "old_period_s": 0.396,
+            "new_period_s": 0.825,
+            "ratio": 2.083,
+            "confirmed_intervals": 2
+          },
+          "baseline": {
+            "log_rate": 6.52,
+            "seq_frac": 0.948,
+            "entropy_norm": 0.086,
+            "turnover": 0.948,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0,
+            "expected_period_s": 0.396,
+            "period_std_s": 0.015
+          },
+          "note": "Competing hypotheses resolved: sustained period_doubling confirmed across 2 beats."
+        }
+      ],
+      "suppressed": 8,
+      "raw_active": 16,
+      "rate_alerts": 10,
+      "naive": {
+        "locked": true,
+        "breaks": 8
+      }
+    },
+    "period_halving": {
+      "events": [
+        {
+          "seq": 1,
+          "t_sec": 0.528,
+          "frame": 8,
+          "kind": "ONSET",
+          "salience": 0.688,
+          "measurement_uncertainty": 0.487,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "dirty_pages": 64,
+            "rate_pg_s": 969.7,
+            "seq_frac": 1.0,
+            "entropy_norm": 0.091,
+            "burst_thr_pg": 6.0,
+            "minflt_per_s": 0.0
+          },
+          "baseline": {
+            "log_rate": 0.0,
+            "seq_frac": 0.0,
+            "entropy_norm": 0.0,
+            "turnover": 0.0,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst emerged above adaptive background."
+        },
+        {
+          "seq": 2,
+          "t_sec": 0.726,
+          "frame": 11,
+          "kind": "CESSATION",
+          "salience": 0.5,
+          "measurement_uncertainty": 0.95,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "idle_frames": 3,
+            "prev_log_rate": 1.926
+          },
+          "baseline": {
+            "log_rate": 1.926,
+            "seq_frac": 0.28,
+            "entropy_norm": 0.025,
+            "turnover": 0.28,
+            "bg_median_pg": 0.0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst returned to adaptive background across 3 sweeps."
+        },
+        {
+          "seq": 3,
+          "t_sec": 1.32,
+          "frame": 20,
+          "kind": "ONSET",
+          "salience": 0.688,
+          "measurement_uncertainty": 0.385,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "dirty_pages": 64,
+            "rate_pg_s": 969.7,
+            "seq_frac": 1.0,
+            "entropy_norm": 0.091,
+            "burst_thr_pg": 6.0,
+            "minflt_per_s": 0.0
+          },
+          "baseline": {
+            "log_rate": 1.926,
+            "seq_frac": 0.28,
+            "entropy_norm": 0.025,
+            "turnover": 0.28,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst emerged above adaptive background."
+        },
+        {
+          "seq": 4,
+          "t_sec": 1.518,
+          "frame": 23,
+          "kind": "CESSATION",
+          "salience": 0.5,
+          "measurement_uncertainty": 0.95,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "idle_frames": 3,
+            "prev_log_rate": 3.312
+          },
+          "baseline": {
+            "log_rate": 3.312,
+            "seq_frac": 0.482,
+            "entropy_norm": 0.044,
+            "turnover": 0.482,
+            "bg_median_pg": 0.0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst returned to adaptive background across 3 sweeps."
+        },
+        {
+          "seq": 5,
+          "t_sec": 2.112,
+          "frame": 32,
+          "kind": "ONSET",
+          "salience": 0.688,
+          "measurement_uncertainty": 0.34,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "dirty_pages": 64,
+            "rate_pg_s": 969.7,
+            "seq_frac": 1.0,
+            "entropy_norm": 0.091,
+            "burst_thr_pg": 6.0,
+            "minflt_per_s": 0.0
+          },
+          "baseline": {
+            "log_rate": 3.312,
+            "seq_frac": 0.482,
+            "entropy_norm": 0.044,
+            "turnover": 0.482,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst emerged above adaptive background."
+        },
+        {
+          "seq": 6,
+          "t_sec": 2.31,
+          "frame": 35,
+          "kind": "CESSATION",
+          "salience": 0.5,
+          "measurement_uncertainty": 0.95,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "idle_frames": 3,
+            "prev_log_rate": 4.311
+          },
+          "baseline": {
+            "log_rate": 4.311,
+            "seq_frac": 0.627,
+            "entropy_norm": 0.057,
+            "turnover": 0.627,
+            "bg_median_pg": 0.0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst returned to adaptive background across 3 sweeps."
+        },
+        {
+          "seq": 7,
+          "t_sec": 2.904,
+          "frame": 44,
+          "kind": "ONSET",
+          "salience": 0.688,
+          "measurement_uncertainty": 0.312,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "dirty_pages": 64,
+            "rate_pg_s": 969.7,
+            "seq_frac": 1.0,
+            "entropy_norm": 0.091,
+            "burst_thr_pg": 6.0,
+            "minflt_per_s": 0.0
+          },
+          "baseline": {
+            "log_rate": 4.311,
+            "seq_frac": 0.627,
+            "entropy_norm": 0.057,
+            "turnover": 0.627,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst emerged above adaptive background."
+        },
+        {
+          "seq": 8,
+          "t_sec": 3.102,
+          "frame": 47,
+          "kind": "CESSATION",
+          "salience": 0.5,
+          "measurement_uncertainty": 0.95,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "idle_frames": 3,
+            "prev_log_rate": 5.03
+          },
+          "baseline": {
+            "log_rate": 5.03,
+            "seq_frac": 0.731,
+            "entropy_norm": 0.066,
+            "turnover": 0.731,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst returned to adaptive background across 3 sweeps."
+        },
+        {
+          "seq": 9,
+          "t_sec": 3.696,
+          "frame": 56,
+          "kind": "ONSET",
+          "salience": 0.688,
+          "measurement_uncertainty": 0.294,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "dirty_pages": 64,
+            "rate_pg_s": 969.7,
+            "seq_frac": 1.0,
+            "entropy_norm": 0.091,
+            "burst_thr_pg": 6.0,
+            "minflt_per_s": 0.0
+          },
+          "baseline": {
+            "log_rate": 5.03,
+            "seq_frac": 0.731,
+            "entropy_norm": 0.066,
+            "turnover": 0.731,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst emerged above adaptive background."
+        },
+        {
+          "seq": 10,
+          "t_sec": 3.894,
+          "frame": 59,
+          "kind": "CESSATION",
+          "salience": 0.5,
+          "measurement_uncertainty": 0.95,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "idle_frames": 3,
+            "prev_log_rate": 5.547
+          },
+          "baseline": {
+            "log_rate": 5.547,
+            "seq_frac": 0.807,
+            "entropy_norm": 0.073,
+            "turnover": 0.807,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst returned to adaptive background across 3 sweeps."
+        },
+        {
+          "seq": 11,
+          "t_sec": 4.488,
+          "frame": 68,
+          "kind": "PERIODIC_LOCK",
+          "salience": 1.0,
+          "measurement_uncertainty": 0.28,
+          "interpretation_uncertainty": 0.08,
+          "evidence": {
+            "expected_period_s": 0.792,
+            "timing_std_s": 0.0,
+            "cv": 0.0,
+            "intervals": 5
+          },
+          "baseline": {
+            "log_rate": 5.547,
+            "seq_frac": 0.807,
+            "entropy_norm": 0.073,
+            "turnover": 0.807,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0,
+            "expected_period_s": 0.792,
+            "period_std_s": 0.015
+          },
+          "note": "Recurring burst rhythm established; matching bursts will recede."
+        },
+        {
+          "seq": 12,
+          "t_sec": 4.488,
+          "frame": 68,
+          "kind": "ONSET",
+          "salience": 0.688,
+          "measurement_uncertainty": 0.28,
+          "interpretation_uncertainty": 0.08,
+          "evidence": {
+            "dirty_pages": 64,
+            "rate_pg_s": 969.7,
+            "seq_frac": 1.0,
+            "entropy_norm": 0.091,
+            "burst_thr_pg": 6.0,
+            "minflt_per_s": 0.0
+          },
+          "baseline": {
+            "log_rate": 5.547,
+            "seq_frac": 0.807,
+            "entropy_norm": 0.073,
+            "turnover": 0.807,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0,
+            "expected_period_s": 0.792,
+            "period_std_s": 0.015
+          },
+          "note": "Activity burst emerged above adaptive background."
+        },
+        {
+          "seq": 13,
+          "t_sec": 6.468,
+          "frame": 98,
+          "kind": "AMBIGUOUS_GAP",
+          "salience": 0.68,
+          "measurement_uncertainty": 0.254,
+          "interpretation_uncertainty": 0.35,
+          "evidence": {
+            "observed_ioi_s": 0.396,
+            "expected_period_s": 0.792,
+            "ratio": 0.5,
+            "hypotheses": [
+              "temporary_interruption",
+              "period_halving"
+            ]
+          },
+          "baseline": {
+            "log_rate": 6.381,
+            "seq_frac": 0.928,
+            "entropy_norm": 0.084,
+            "turnover": 0.928,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0,
+            "expected_period_s": 0.792,
+            "period_std_s": 0.015
+          },
+          "note": "Interval departed from locked rhythm; awaiting next beat to distinguish interruption vs period change."
+        },
+        {
+          "seq": 14,
+          "t_sec": 6.864,
+          "frame": 104,
+          "kind": "RHYTHM_BREAK",
+          "salience": 0.5,
+          "measurement_uncertainty": 0.248,
+          "interpretation_uncertainty": 0.08,
+          "evidence": {
+            "resolved_from": "period_halving",
+            "old_period_s": 0.792,
+            "new_period_s": 0.396,
+            "ratio": 0.5,
+            "confirmed_intervals": 2
+          },
+          "baseline": {
+            "log_rate": 6.52,
+            "seq_frac": 0.948,
+            "entropy_norm": 0.086,
+            "turnover": 0.948,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0,
+            "expected_period_s": 0.792,
+            "period_std_s": 0.015
+          },
+          "note": "Competing hypotheses resolved: sustained period_halving confirmed across 2 beats."
+        },
+        {
+          "seq": 15,
+          "t_sec": 10.692,
+          "frame": 162,
+          "kind": "MISSING_BEAT",
+          "salience": 0.86,
+          "measurement_uncertainty": 0.95,
+          "interpretation_uncertainty": 0.263,
+          "evidence": {
+            "expected_t_s": 10.497,
+            "overdue_s": 0.195,
+            "expected_period_s": 0.399,
+            "timing_std_s": 0.023,
+            "missed_count": 1,
+            "hypotheses": [
+              "missing_beat",
+              "period_change",
+              "cessation"
+            ]
+          },
+          "baseline": {
+            "log_rate": 6.859,
+            "seq_frac": 0.997,
+            "entropy_norm": 0.09,
+            "turnover": 0.997,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0,
+            "expected_period_s": 0.399,
+            "period_std_s": 0.023
+          },
+          "note": "Expected activity burst failed to arrive (absence event; cause still ambiguous)."
+        }
+      ],
+      "suppressed": 10,
+      "raw_active": 18,
+      "rate_alerts": 9,
+      "naive": {
+        "locked": true,
+        "breaks": 10
+      }
+    },
+    "gradual_drift_period": {
+      "events": [
+        {
+          "seq": 1,
+          "t_sec": 0.396,
+          "frame": 6,
+          "kind": "ONSET",
+          "salience": 0.688,
+          "measurement_uncertainty": 0.487,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "dirty_pages": 64,
+            "rate_pg_s": 969.7,
+            "seq_frac": 1.0,
+            "entropy_norm": 0.091,
+            "burst_thr_pg": 6.0,
+            "minflt_per_s": 0.0
+          },
+          "baseline": {
+            "log_rate": 0.0,
+            "seq_frac": 0.0,
+            "entropy_norm": 0.0,
+            "turnover": 0.0,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst emerged above adaptive background."
+        },
+        {
+          "seq": 2,
+          "t_sec": 0.594,
+          "frame": 9,
+          "kind": "CESSATION",
+          "salience": 0.5,
+          "measurement_uncertainty": 0.95,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "idle_frames": 3,
+            "prev_log_rate": 1.926
+          },
+          "baseline": {
+            "log_rate": 1.926,
+            "seq_frac": 0.28,
+            "entropy_norm": 0.025,
+            "turnover": 0.28,
+            "bg_median_pg": 0.0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst returned to adaptive background across 3 sweeps."
+        },
+        {
+          "seq": 3,
+          "t_sec": 0.792,
+          "frame": 12,
+          "kind": "ONSET",
+          "salience": 0.688,
+          "measurement_uncertainty": 0.385,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "dirty_pages": 64,
+            "rate_pg_s": 969.7,
+            "seq_frac": 1.0,
+            "entropy_norm": 0.091,
+            "burst_thr_pg": 6.0,
+            "minflt_per_s": 0.0
+          },
+          "baseline": {
+            "log_rate": 1.926,
+            "seq_frac": 0.28,
+            "entropy_norm": 0.025,
+            "turnover": 0.28,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst emerged above adaptive background."
+        },
+        {
+          "seq": 4,
+          "t_sec": 0.99,
+          "frame": 15,
+          "kind": "CESSATION",
+          "salience": 0.5,
+          "measurement_uncertainty": 0.95,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "idle_frames": 3,
+            "prev_log_rate": 3.312
+          },
+          "baseline": {
+            "log_rate": 3.312,
+            "seq_frac": 0.482,
+            "entropy_norm": 0.044,
+            "turnover": 0.482,
+            "bg_median_pg": 0.0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst returned to adaptive background across 3 sweeps."
+        },
+        {
+          "seq": 5,
+          "t_sec": 1.188,
+          "frame": 18,
+          "kind": "ONSET",
+          "salience": 0.688,
+          "measurement_uncertainty": 0.34,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "dirty_pages": 64,
+            "rate_pg_s": 969.7,
+            "seq_frac": 1.0,
+            "entropy_norm": 0.091,
+            "burst_thr_pg": 6.0,
+            "minflt_per_s": 0.0
+          },
+          "baseline": {
+            "log_rate": 3.312,
+            "seq_frac": 0.482,
+            "entropy_norm": 0.044,
+            "turnover": 0.482,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst emerged above adaptive background."
+        },
+        {
+          "seq": 6,
+          "t_sec": 1.386,
+          "frame": 21,
+          "kind": "CESSATION",
+          "salience": 0.5,
+          "measurement_uncertainty": 0.95,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "idle_frames": 3,
+            "prev_log_rate": 4.311
+          },
+          "baseline": {
+            "log_rate": 4.311,
+            "seq_frac": 0.627,
+            "entropy_norm": 0.057,
+            "turnover": 0.627,
+            "bg_median_pg": 0.0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst returned to adaptive background across 3 sweeps."
+        },
+        {
+          "seq": 7,
+          "t_sec": 1.65,
+          "frame": 25,
+          "kind": "ONSET",
+          "salience": 0.688,
+          "measurement_uncertainty": 0.312,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "dirty_pages": 64,
+            "rate_pg_s": 969.7,
+            "seq_frac": 1.0,
+            "entropy_norm": 0.091,
+            "burst_thr_pg": 6.0,
+            "minflt_per_s": 0.0
+          },
+          "baseline": {
+            "log_rate": 4.311,
+            "seq_frac": 0.627,
+            "entropy_norm": 0.057,
+            "turnover": 0.627,
+            "bg_median_pg": 0.0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst emerged above adaptive background."
+        },
+        {
+          "seq": 8,
+          "t_sec": 1.848,
+          "frame": 28,
+          "kind": "CESSATION",
+          "salience": 0.5,
+          "measurement_uncertainty": 0.95,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "idle_frames": 3,
+            "prev_log_rate": 5.03
+          },
+          "baseline": {
+            "log_rate": 5.03,
+            "seq_frac": 0.731,
+            "entropy_norm": 0.066,
+            "turnover": 0.731,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst returned to adaptive background across 3 sweeps."
+        },
+        {
+          "seq": 9,
+          "t_sec": 2.112,
+          "frame": 32,
+          "kind": "ONSET",
+          "salience": 0.688,
+          "measurement_uncertainty": 0.294,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "dirty_pages": 64,
+            "rate_pg_s": 969.7,
+            "seq_frac": 1.0,
+            "entropy_norm": 0.091,
+            "burst_thr_pg": 6.0,
+            "minflt_per_s": 0.0
+          },
+          "baseline": {
+            "log_rate": 5.03,
+            "seq_frac": 0.731,
+            "entropy_norm": 0.066,
+            "turnover": 0.731,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst emerged above adaptive background."
+        },
+        {
+          "seq": 10,
+          "t_sec": 2.31,
+          "frame": 35,
+          "kind": "CESSATION",
+          "salience": 0.5,
+          "measurement_uncertainty": 0.95,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "idle_frames": 3,
+            "prev_log_rate": 5.547
+          },
+          "baseline": {
+            "log_rate": 5.547,
+            "seq_frac": 0.807,
+            "entropy_norm": 0.073,
+            "turnover": 0.807,
+            "bg_median_pg": 0.0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst returned to adaptive background across 3 sweeps."
+        },
+        {
+          "seq": 11,
+          "t_sec": 2.574,
+          "frame": 39,
+          "kind": "PERIODIC_LOCK",
+          "salience": 0.926,
+          "measurement_uncertainty": 0.28,
+          "interpretation_uncertainty": 0.08,
+          "evidence": {
+            "expected_period_s": 0.436,
+            "timing_std_s": 0.032,
+            "cv": 0.074,
+            "intervals": 5
+          },
+          "baseline": {
+            "log_rate": 5.547,
+            "seq_frac": 0.807,
+            "entropy_norm": 0.073,
+            "turnover": 0.807,
+            "bg_median_pg": 0.0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0,
+            "expected_period_s": 0.436,
+            "period_std_s": 0.032
+          },
+          "note": "Recurring burst rhythm established; matching bursts will recede."
+        },
+        {
+          "seq": 12,
+          "t_sec": 2.574,
+          "frame": 39,
+          "kind": "ONSET",
+          "salience": 0.688,
+          "measurement_uncertainty": 0.28,
+          "interpretation_uncertainty": 0.08,
+          "evidence": {
+            "dirty_pages": 64,
+            "rate_pg_s": 969.7,
+            "seq_frac": 1.0,
+            "entropy_norm": 0.091,
+            "burst_thr_pg": 6.0,
+            "minflt_per_s": 0.0
+          },
+          "baseline": {
+            "log_rate": 5.547,
+            "seq_frac": 0.807,
+            "entropy_norm": 0.073,
+            "turnover": 0.807,
+            "bg_median_pg": 0.0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0,
+            "expected_period_s": 0.436,
+            "period_std_s": 0.032
+          },
+          "note": "Activity burst emerged above adaptive background."
+        },
+        {
+          "seq": 13,
+          "t_sec": 6.534,
+          "frame": 99,
+          "kind": "AMBIGUOUS_GAP",
+          "salience": 0.68,
+          "measurement_uncertainty": 0.235,
+          "interpretation_uncertainty": 0.421,
+          "evidence": {
+            "observed_ioi_s": 0.66,
+            "expected_period_s": 0.5,
+            "ratio": 1.32,
+            "hypotheses": [
+              "temporary_interruption",
+              "period_change"
+            ]
+          },
+          "baseline": {
+            "log_rate": 6.745,
+            "seq_frac": 0.981,
+            "entropy_norm": 0.089,
+            "turnover": 0.981,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0,
+            "expected_period_s": 0.5,
+            "period_std_s": 0.041
+          },
+          "note": "Interval departed from locked rhythm; awaiting next beat to distinguish interruption vs period change."
+        },
+        {
+          "seq": 14,
+          "t_sec": 7.128,
+          "frame": 108,
+          "kind": "RECOVERY",
+          "salience": 0.78,
+          "measurement_uncertainty": 0.231,
+          "interpretation_uncertainty": 0.08,
+          "evidence": {
+            "resolved_from": "temporary_interruption",
+            "observed_ioi_s": 0.594,
+            "expected_period_s": 0.5,
+            "missed_before": 0
+          },
+          "baseline": {
+            "log_rate": 6.782,
+            "seq_frac": 0.986,
+            "entropy_norm": 0.089,
+            "turnover": 0.986,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0,
+            "expected_period_s": 0.5,
+            "period_std_s": 0.041
+          },
+          "note": "Competing hypotheses resolved: original rhythm resumed after temporary interruption."
+        },
+        {
+          "seq": 15,
+          "t_sec": 7.788,
+          "frame": 118,
+          "kind": "AMBIGUOUS_GAP",
+          "salience": 0.68,
+          "measurement_uncertainty": 0.228,
+          "interpretation_uncertainty": 0.421,
+          "evidence": {
+            "observed_ioi_s": 0.66,
+            "expected_period_s": 0.5,
+            "ratio": 1.32,
+            "hypotheses": [
+              "temporary_interruption",
+              "period_change"
+            ]
+          },
+          "baseline": {
+            "log_rate": 6.809,
+            "seq_frac": 0.99,
+            "entropy_norm": 0.09,
+            "turnover": 0.99,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0,
+            "expected_period_s": 0.5,
+            "period_std_s": 0.041
+          },
+          "note": "Interval departed from locked rhythm; awaiting next beat to distinguish interruption vs period change."
+        },
+        {
+          "seq": 16,
+          "t_sec": 8.514,
+          "frame": 129,
+          "kind": "RHYTHM_BREAK",
+          "salience": 0.386,
+          "measurement_uncertainty": 0.225,
+          "interpretation_uncertainty": 0.08,
+          "evidence": {
+            "resolved_from": "period_shift",
+            "old_period_s": 0.5,
+            "new_period_s": 0.693,
+            "ratio": 1.386,
+            "confirmed_intervals": 2
+          },
+          "baseline": {
+            "log_rate": 6.828,
+            "seq_frac": 0.993,
+            "entropy_norm": 0.09,
+            "turnover": 0.993,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0,
+            "expected_period_s": 0.5,
+            "period_std_s": 0.041
+          },
+          "note": "Competing hypotheses resolved: sustained period_shift confirmed across 2 beats."
+        },
+        {
+          "seq": 17,
+          "t_sec": 10.824,
+          "frame": 164,
+          "kind": "MISSING_BEAT",
+          "salience": 0.86,
+          "measurement_uncertainty": 0.95,
+          "interpretation_uncertainty": 0.258,
+          "evidence": {
+            "expected_t_s": 10.593,
+            "overdue_s": 0.231,
+            "expected_period_s": 0.693,
+            "timing_std_s": 0.033,
+            "missed_count": 1,
+            "hypotheses": [
+              "missing_beat",
+              "period_change",
+              "cessation"
+            ]
+          },
+          "baseline": {
+            "log_rate": 6.859,
+            "seq_frac": 0.997,
+            "entropy_norm": 0.09,
+            "turnover": 0.997,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0,
+            "expected_period_s": 0.693,
+            "period_std_s": 0.033
+          },
+          "note": "Expected activity burst failed to arrive (absence event; cause still ambiguous)."
+        }
+      ],
+      "suppressed": 8,
+      "raw_active": 18,
+      "rate_alerts": 15,
+      "naive": {
+        "locked": true,
+        "breaks": 5
+      }
+    },
+    "gradual_drift_bg": {
+      "events": [
+        {
+          "seq": 1,
+          "t_sec": 3.828,
+          "frame": 58,
+          "kind": "DRIFT",
+          "salience": 0.8,
+          "measurement_uncertainty": 0.644,
+          "interpretation_uncertainty": 0.46,
+          "evidence": {
+            "initial_bg_pg": 5,
+            "recent_bg_pg": 13.0,
+            "ratio": 2.6
+          },
+          "baseline": {
+            "log_rate": 0.0,
+            "seq_frac": 0.0,
+            "entropy_norm": 0.0,
+            "turnover": 0.0,
+            "bg_median_pg": 11,
+            "bg_mad_pg": 3.0,
+            "burst_thr_pg": 21.4
+          },
+          "note": "Sustained gradual upward drift in background dirty-page activity."
+        }
+      ],
+      "suppressed": 0,
+      "raw_active": 160,
+      "rate_alerts": 0,
+      "naive": {
+        "locked": false,
+        "breaks": 0
+      }
+    },
+    "temp_interruption_2": {
+      "events": [
+        {
+          "seq": 1,
+          "t_sec": 0.528,
+          "frame": 8,
+          "kind": "ONSET",
+          "salience": 0.688,
+          "measurement_uncertainty": 0.487,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "dirty_pages": 64,
+            "rate_pg_s": 969.7,
+            "seq_frac": 1.0,
+            "entropy_norm": 0.091,
+            "burst_thr_pg": 6.0,
+            "minflt_per_s": 0.0
+          },
+          "baseline": {
+            "log_rate": 0.0,
+            "seq_frac": 0.0,
+            "entropy_norm": 0.0,
+            "turnover": 0.0,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst emerged above adaptive background."
+        },
+        {
+          "seq": 2,
+          "t_sec": 0.726,
+          "frame": 11,
+          "kind": "CESSATION",
+          "salience": 0.5,
+          "measurement_uncertainty": 0.95,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "idle_frames": 3,
+            "prev_log_rate": 1.926
+          },
+          "baseline": {
+            "log_rate": 1.926,
+            "seq_frac": 0.28,
+            "entropy_norm": 0.025,
+            "turnover": 0.28,
+            "bg_median_pg": 0.0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst returned to adaptive background across 3 sweeps."
+        },
+        {
+          "seq": 3,
+          "t_sec": 0.99,
+          "frame": 15,
+          "kind": "ONSET",
+          "salience": 0.688,
+          "measurement_uncertainty": 0.385,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "dirty_pages": 64,
+            "rate_pg_s": 969.7,
+            "seq_frac": 1.0,
+            "entropy_norm": 0.091,
+            "burst_thr_pg": 6.0,
+            "minflt_per_s": 0.0
+          },
+          "baseline": {
+            "log_rate": 1.926,
+            "seq_frac": 0.28,
+            "entropy_norm": 0.025,
+            "turnover": 0.28,
+            "bg_median_pg": 0.0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst emerged above adaptive background."
+        },
+        {
+          "seq": 4,
+          "t_sec": 1.188,
+          "frame": 18,
+          "kind": "CESSATION",
+          "salience": 0.5,
+          "measurement_uncertainty": 0.95,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "idle_frames": 3,
+            "prev_log_rate": 3.312
+          },
+          "baseline": {
+            "log_rate": 3.312,
+            "seq_frac": 0.482,
+            "entropy_norm": 0.044,
+            "turnover": 0.482,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst returned to adaptive background across 3 sweeps."
+        },
+        {
+          "seq": 5,
+          "t_sec": 1.518,
+          "frame": 23,
+          "kind": "ONSET",
+          "salience": 0.688,
+          "measurement_uncertainty": 0.34,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "dirty_pages": 64,
+            "rate_pg_s": 969.7,
+            "seq_frac": 1.0,
+            "entropy_norm": 0.091,
+            "burst_thr_pg": 6.0,
+            "minflt_per_s": 0.0
+          },
+          "baseline": {
+            "log_rate": 3.312,
+            "seq_frac": 0.482,
+            "entropy_norm": 0.044,
+            "turnover": 0.482,
+            "bg_median_pg": 0.0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst emerged above adaptive background."
+        },
+        {
+          "seq": 6,
+          "t_sec": 1.716,
+          "frame": 26,
+          "kind": "CESSATION",
+          "salience": 0.5,
+          "measurement_uncertainty": 0.95,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "idle_frames": 3,
+            "prev_log_rate": 4.311
+          },
+          "baseline": {
+            "log_rate": 4.311,
+            "seq_frac": 0.627,
+            "entropy_norm": 0.057,
+            "turnover": 0.627,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst returned to adaptive background across 3 sweeps."
+        },
+        {
+          "seq": 7,
+          "t_sec": 1.98,
+          "frame": 30,
+          "kind": "ONSET",
+          "salience": 0.688,
+          "measurement_uncertainty": 0.312,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "dirty_pages": 64,
+            "rate_pg_s": 969.7,
+            "seq_frac": 1.0,
+            "entropy_norm": 0.091,
+            "burst_thr_pg": 6.0,
+            "minflt_per_s": 0.0
+          },
+          "baseline": {
+            "log_rate": 4.311,
+            "seq_frac": 0.627,
+            "entropy_norm": 0.057,
+            "turnover": 0.627,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst emerged above adaptive background."
+        },
+        {
+          "seq": 8,
+          "t_sec": 2.178,
+          "frame": 33,
+          "kind": "CESSATION",
+          "salience": 0.5,
+          "measurement_uncertainty": 0.95,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "idle_frames": 3,
+            "prev_log_rate": 5.03
+          },
+          "baseline": {
+            "log_rate": 5.03,
+            "seq_frac": 0.731,
+            "entropy_norm": 0.066,
+            "turnover": 0.731,
+            "bg_median_pg": 0.0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst returned to adaptive background across 3 sweeps."
+        },
+        {
+          "seq": 9,
+          "t_sec": 2.508,
+          "frame": 38,
+          "kind": "ONSET",
+          "salience": 0.688,
+          "measurement_uncertainty": 0.294,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "dirty_pages": 64,
+            "rate_pg_s": 969.7,
+            "seq_frac": 1.0,
+            "entropy_norm": 0.091,
+            "burst_thr_pg": 6.0,
+            "minflt_per_s": 0.0
+          },
+          "baseline": {
+            "log_rate": 5.03,
+            "seq_frac": 0.731,
+            "entropy_norm": 0.066,
+            "turnover": 0.731,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst emerged above adaptive background."
+        },
+        {
+          "seq": 10,
+          "t_sec": 2.706,
+          "frame": 41,
+          "kind": "CESSATION",
+          "salience": 0.5,
+          "measurement_uncertainty": 0.95,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "idle_frames": 3,
+            "prev_log_rate": 5.547
+          },
+          "baseline": {
+            "log_rate": 5.547,
+            "seq_frac": 0.807,
+            "entropy_norm": 0.073,
+            "turnover": 0.807,
+            "bg_median_pg": 0.0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst returned to adaptive background across 3 sweeps."
+        },
+        {
+          "seq": 11,
+          "t_sec": 2.97,
+          "frame": 45,
+          "kind": "PERIODIC_LOCK",
+          "salience": 0.934,
+          "measurement_uncertainty": 0.28,
+          "interpretation_uncertainty": 0.08,
+          "evidence": {
+            "expected_period_s": 0.488,
+            "timing_std_s": 0.032,
+            "cv": 0.066,
+            "intervals": 5
+          },
+          "baseline": {
+            "log_rate": 5.547,
+            "seq_frac": 0.807,
+            "entropy_norm": 0.073,
+            "turnover": 0.807,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0,
+            "expected_period_s": 0.488,
+            "period_std_s": 0.032
+          },
+          "note": "Recurring burst rhythm established; matching bursts will recede."
+        },
+        {
+          "seq": 12,
+          "t_sec": 2.97,
+          "frame": 45,
+          "kind": "ONSET",
+          "salience": 0.688,
+          "measurement_uncertainty": 0.28,
+          "interpretation_uncertainty": 0.08,
+          "evidence": {
+            "dirty_pages": 64,
+            "rate_pg_s": 969.7,
+            "seq_frac": 1.0,
+            "entropy_norm": 0.091,
+            "burst_thr_pg": 6.0,
+            "minflt_per_s": 0.0
+          },
+          "baseline": {
+            "log_rate": 5.547,
+            "seq_frac": 0.807,
+            "entropy_norm": 0.073,
+            "turnover": 0.807,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0,
+            "expected_period_s": 0.488,
+            "period_std_s": 0.032
+          },
+          "note": "Activity burst emerged above adaptive background."
+        },
+        {
+          "seq": 13,
+          "t_sec": 4.224,
+          "frame": 64,
+          "kind": "MISSING_BEAT",
+          "salience": 0.86,
+          "measurement_uncertainty": 0.95,
+          "interpretation_uncertainty": 0.273,
+          "evidence": {
+            "expected_t_s": 3.991,
+            "overdue_s": 0.233,
+            "expected_period_s": 0.493,
+            "timing_std_s": 0.032,
+            "missed_count": 1,
+            "hypotheses": [
+              "missing_beat",
+              "period_change",
+              "cessation"
+            ]
+          },
+          "baseline": {
+            "log_rate": 6.188,
+            "seq_frac": 0.9,
+            "entropy_norm": 0.082,
+            "turnover": 0.9,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0,
+            "expected_period_s": 0.493,
+            "period_std_s": 0.032
+          },
+          "note": "Expected activity burst failed to arrive (absence event; cause still ambiguous)."
+        },
+        {
+          "seq": 14,
+          "t_sec": 5.016,
+          "frame": 76,
+          "kind": "AMBIGUOUS_GAP",
+          "salience": 0.68,
+          "measurement_uncertainty": 0.261,
+          "interpretation_uncertainty": 0.403,
+          "evidence": {
+            "observed_ioi_s": 1.518,
+            "expected_period_s": 0.493,
+            "ratio": 3.078,
+            "hypotheses": [
+              "temporary_interruption",
+              "period_change"
+            ]
+          },
+          "baseline": {
+            "log_rate": 6.188,
+            "seq_frac": 0.9,
+            "entropy_norm": 0.082,
+            "turnover": 0.9,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0,
+            "expected_period_s": 0.493,
+            "period_std_s": 0.032
+          },
+          "note": "Interval departed from locked rhythm; awaiting next beat to distinguish interruption vs period change."
+        },
+        {
+          "seq": 15,
+          "t_sec": 5.478,
+          "frame": 83,
+          "kind": "RECOVERY",
+          "salience": 0.78,
+          "measurement_uncertainty": 0.254,
+          "interpretation_uncertainty": 0.08,
+          "evidence": {
+            "resolved_from": "temporary_interruption",
+            "observed_ioi_s": 0.462,
+            "expected_period_s": 0.493,
+            "missed_before": 2
+          },
+          "baseline": {
+            "log_rate": 6.381,
+            "seq_frac": 0.928,
+            "entropy_norm": 0.084,
+            "turnover": 0.928,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0,
+            "expected_period_s": 0.493,
+            "period_std_s": 0.032
+          },
+          "note": "Competing hypotheses resolved: original rhythm resumed after temporary interruption."
+        }
+      ],
+      "suppressed": 12,
+      "raw_active": 20,
+      "rate_alerts": 12,
+      "naive": {
+        "locked": true,
+        "breaks": 1
+      }
+    },
+    "permanent_cessation": {
+      "events": [
+        {
+          "seq": 1,
+          "t_sec": 0.528,
+          "frame": 8,
+          "kind": "ONSET",
+          "salience": 0.688,
+          "measurement_uncertainty": 0.487,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "dirty_pages": 64,
+            "rate_pg_s": 969.7,
+            "seq_frac": 1.0,
+            "entropy_norm": 0.091,
+            "burst_thr_pg": 6.0,
+            "minflt_per_s": 0.0
+          },
+          "baseline": {
+            "log_rate": 0.0,
+            "seq_frac": 0.0,
+            "entropy_norm": 0.0,
+            "turnover": 0.0,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst emerged above adaptive background."
+        },
+        {
+          "seq": 2,
+          "t_sec": 0.726,
+          "frame": 11,
+          "kind": "CESSATION",
+          "salience": 0.5,
+          "measurement_uncertainty": 0.95,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "idle_frames": 3,
+            "prev_log_rate": 1.926
+          },
+          "baseline": {
+            "log_rate": 1.926,
+            "seq_frac": 0.28,
+            "entropy_norm": 0.025,
+            "turnover": 0.28,
+            "bg_median_pg": 0.0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst returned to adaptive background across 3 sweeps."
+        },
+        {
+          "seq": 3,
+          "t_sec": 0.99,
+          "frame": 15,
+          "kind": "ONSET",
+          "salience": 0.688,
+          "measurement_uncertainty": 0.385,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "dirty_pages": 64,
+            "rate_pg_s": 969.7,
+            "seq_frac": 1.0,
+            "entropy_norm": 0.091,
+            "burst_thr_pg": 6.0,
+            "minflt_per_s": 0.0
+          },
+          "baseline": {
+            "log_rate": 1.926,
+            "seq_frac": 0.28,
+            "entropy_norm": 0.025,
+            "turnover": 0.28,
+            "bg_median_pg": 0.0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst emerged above adaptive background."
+        },
+        {
+          "seq": 4,
+          "t_sec": 1.188,
+          "frame": 18,
+          "kind": "CESSATION",
+          "salience": 0.5,
+          "measurement_uncertainty": 0.95,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "idle_frames": 3,
+            "prev_log_rate": 3.312
+          },
+          "baseline": {
+            "log_rate": 3.312,
+            "seq_frac": 0.482,
+            "entropy_norm": 0.044,
+            "turnover": 0.482,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst returned to adaptive background across 3 sweeps."
+        },
+        {
+          "seq": 5,
+          "t_sec": 1.518,
+          "frame": 23,
+          "kind": "ONSET",
+          "salience": 0.688,
+          "measurement_uncertainty": 0.34,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "dirty_pages": 64,
+            "rate_pg_s": 969.7,
+            "seq_frac": 1.0,
+            "entropy_norm": 0.091,
+            "burst_thr_pg": 6.0,
+            "minflt_per_s": 0.0
+          },
+          "baseline": {
+            "log_rate": 3.312,
+            "seq_frac": 0.482,
+            "entropy_norm": 0.044,
+            "turnover": 0.482,
+            "bg_median_pg": 0.0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst emerged above adaptive background."
+        },
+        {
+          "seq": 6,
+          "t_sec": 1.716,
+          "frame": 26,
+          "kind": "CESSATION",
+          "salience": 0.5,
+          "measurement_uncertainty": 0.95,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "idle_frames": 3,
+            "prev_log_rate": 4.311
+          },
+          "baseline": {
+            "log_rate": 4.311,
+            "seq_frac": 0.627,
+            "entropy_norm": 0.057,
+            "turnover": 0.627,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst returned to adaptive background across 3 sweeps."
+        },
+        {
+          "seq": 7,
+          "t_sec": 1.98,
+          "frame": 30,
+          "kind": "ONSET",
+          "salience": 0.688,
+          "measurement_uncertainty": 0.312,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "dirty_pages": 64,
+            "rate_pg_s": 969.7,
+            "seq_frac": 1.0,
+            "entropy_norm": 0.091,
+            "burst_thr_pg": 6.0,
+            "minflt_per_s": 0.0
+          },
+          "baseline": {
+            "log_rate": 4.311,
+            "seq_frac": 0.627,
+            "entropy_norm": 0.057,
+            "turnover": 0.627,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst emerged above adaptive background."
+        },
+        {
+          "seq": 8,
+          "t_sec": 2.178,
+          "frame": 33,
+          "kind": "CESSATION",
+          "salience": 0.5,
+          "measurement_uncertainty": 0.95,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "idle_frames": 3,
+            "prev_log_rate": 5.03
+          },
+          "baseline": {
+            "log_rate": 5.03,
+            "seq_frac": 0.731,
+            "entropy_norm": 0.066,
+            "turnover": 0.731,
+            "bg_median_pg": 0.0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst returned to adaptive background across 3 sweeps."
+        },
+        {
+          "seq": 9,
+          "t_sec": 2.508,
+          "frame": 38,
+          "kind": "ONSET",
+          "salience": 0.688,
+          "measurement_uncertainty": 0.294,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "dirty_pages": 64,
+            "rate_pg_s": 969.7,
+            "seq_frac": 1.0,
+            "entropy_norm": 0.091,
+            "burst_thr_pg": 6.0,
+            "minflt_per_s": 0.0
+          },
+          "baseline": {
+            "log_rate": 5.03,
+            "seq_frac": 0.731,
+            "entropy_norm": 0.066,
+            "turnover": 0.731,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst emerged above adaptive background."
+        },
+        {
+          "seq": 10,
+          "t_sec": 2.706,
+          "frame": 41,
+          "kind": "CESSATION",
+          "salience": 0.5,
+          "measurement_uncertainty": 0.95,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "idle_frames": 3,
+            "prev_log_rate": 5.547
+          },
+          "baseline": {
+            "log_rate": 5.547,
+            "seq_frac": 0.807,
+            "entropy_norm": 0.073,
+            "turnover": 0.807,
+            "bg_median_pg": 0.0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst returned to adaptive background across 3 sweeps."
+        },
+        {
+          "seq": 11,
+          "t_sec": 2.97,
+          "frame": 45,
+          "kind": "PERIODIC_LOCK",
+          "salience": 0.934,
+          "measurement_uncertainty": 0.28,
+          "interpretation_uncertainty": 0.08,
+          "evidence": {
+            "expected_period_s": 0.488,
+            "timing_std_s": 0.032,
+            "cv": 0.066,
+            "intervals": 5
+          },
+          "baseline": {
+            "log_rate": 5.547,
+            "seq_frac": 0.807,
+            "entropy_norm": 0.073,
+            "turnover": 0.807,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0,
+            "expected_period_s": 0.488,
+            "period_std_s": 0.032
+          },
+          "note": "Recurring burst rhythm established; matching bursts will recede."
+        },
+        {
+          "seq": 12,
+          "t_sec": 2.97,
+          "frame": 45,
+          "kind": "ONSET",
+          "salience": 0.688,
+          "measurement_uncertainty": 0.28,
+          "interpretation_uncertainty": 0.08,
+          "evidence": {
+            "dirty_pages": 64,
+            "rate_pg_s": 969.7,
+            "seq_frac": 1.0,
+            "entropy_norm": 0.091,
+            "burst_thr_pg": 6.0,
+            "minflt_per_s": 0.0
+          },
+          "baseline": {
+            "log_rate": 5.547,
+            "seq_frac": 0.807,
+            "entropy_norm": 0.073,
+            "turnover": 0.807,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0,
+            "expected_period_s": 0.488,
+            "period_std_s": 0.032
+          },
+          "note": "Activity burst emerged above adaptive background."
+        },
+        {
+          "seq": 13,
+          "t_sec": 4.752,
+          "frame": 72,
+          "kind": "MISSING_BEAT",
+          "salience": 0.86,
+          "measurement_uncertainty": 0.95,
+          "interpretation_uncertainty": 0.272,
+          "evidence": {
+            "expected_t_s": 4.523,
+            "overdue_s": 0.229,
+            "expected_period_s": 0.497,
+            "timing_std_s": 0.032,
+            "missed_count": 1,
+            "hypotheses": [
+              "missing_beat",
+              "period_change",
+              "cessation"
+            ]
+          },
+          "baseline": {
+            "log_rate": 6.381,
+            "seq_frac": 0.928,
+            "entropy_norm": 0.084,
+            "turnover": 0.928,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0,
+            "expected_period_s": 0.497,
+            "period_std_s": 0.032
+          },
+          "note": "Expected activity burst failed to arrive (absence event; cause still ambiguous)."
+        },
+        {
+          "seq": 14,
+          "t_sec": 5.742,
+          "frame": 87,
+          "kind": "PERMANENT_CESSATION",
+          "salience": 0.92,
+          "measurement_uncertainty": 0.95,
+          "interpretation_uncertainty": 0.152,
+          "evidence": {
+            "missed_count": 3,
+            "expected_period_s": 0.497,
+            "silent_s": 1.492
+          },
+          "baseline": {
+            "log_rate": 6.381,
+            "seq_frac": 0.928,
+            "entropy_norm": 0.084,
+            "turnover": 0.928,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0,
+            "expected_period_s": 0.497,
+            "period_std_s": 0.032
+          },
+          "note": "Multiple consecutive expected beats absent; rhythm classified as ceased."
+        }
+      ],
+      "suppressed": 2,
+      "raw_active": 8,
+      "rate_alerts": 5,
+      "naive": {
+        "locked": true,
+        "breaks": 0
+      }
+    },
+    "adv_jitter_cv25": {
+      "events": [
+        {
+          "seq": 1,
+          "t_sec": 0.396,
+          "frame": 6,
+          "kind": "ONSET",
+          "salience": 0.688,
+          "measurement_uncertainty": 0.487,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "dirty_pages": 64,
+            "rate_pg_s": 969.7,
+            "seq_frac": 1.0,
+            "entropy_norm": 0.091,
+            "burst_thr_pg": 6.0,
+            "minflt_per_s": 0.0
+          },
+          "baseline": {
+            "log_rate": 0.0,
+            "seq_frac": 0.0,
+            "entropy_norm": 0.0,
+            "turnover": 0.0,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst emerged above adaptive background."
+        },
+        {
+          "seq": 2,
+          "t_sec": 0.594,
+          "frame": 9,
+          "kind": "CESSATION",
+          "salience": 0.5,
+          "measurement_uncertainty": 0.95,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "idle_frames": 3,
+            "prev_log_rate": 1.926
+          },
+          "baseline": {
+            "log_rate": 1.926,
+            "seq_frac": 0.28,
+            "entropy_norm": 0.025,
+            "turnover": 0.28,
+            "bg_median_pg": 0.0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst returned to adaptive background across 3 sweeps."
+        },
+        {
+          "seq": 3,
+          "t_sec": 0.726,
+          "frame": 11,
+          "kind": "ONSET",
+          "salience": 0.688,
+          "measurement_uncertainty": 0.385,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "dirty_pages": 64,
+            "rate_pg_s": 969.7,
+            "seq_frac": 1.0,
+            "entropy_norm": 0.091,
+            "burst_thr_pg": 6.0,
+            "minflt_per_s": 0.0
+          },
+          "baseline": {
+            "log_rate": 1.926,
+            "seq_frac": 0.28,
+            "entropy_norm": 0.025,
+            "turnover": 0.28,
+            "bg_median_pg": 0.0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst emerged above adaptive background."
+        },
+        {
+          "seq": 4,
+          "t_sec": 0.924,
+          "frame": 14,
+          "kind": "CESSATION",
+          "salience": 0.5,
+          "measurement_uncertainty": 0.95,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "idle_frames": 3,
+            "prev_log_rate": 3.312
+          },
+          "baseline": {
+            "log_rate": 3.312,
+            "seq_frac": 0.482,
+            "entropy_norm": 0.044,
+            "turnover": 0.482,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst returned to adaptive background across 3 sweeps."
+        },
+        {
+          "seq": 5,
+          "t_sec": 1.122,
+          "frame": 17,
+          "kind": "ONSET",
+          "salience": 0.688,
+          "measurement_uncertainty": 0.34,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "dirty_pages": 64,
+            "rate_pg_s": 969.7,
+            "seq_frac": 1.0,
+            "entropy_norm": 0.091,
+            "burst_thr_pg": 6.0,
+            "minflt_per_s": 0.0
+          },
+          "baseline": {
+            "log_rate": 3.312,
+            "seq_frac": 0.482,
+            "entropy_norm": 0.044,
+            "turnover": 0.482,
+            "bg_median_pg": 0.0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst emerged above adaptive background."
+        },
+        {
+          "seq": 6,
+          "t_sec": 1.32,
+          "frame": 20,
+          "kind": "CESSATION",
+          "salience": 0.5,
+          "measurement_uncertainty": 0.95,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "idle_frames": 3,
+            "prev_log_rate": 4.311
+          },
+          "baseline": {
+            "log_rate": 4.311,
+            "seq_frac": 0.627,
+            "entropy_norm": 0.057,
+            "turnover": 0.627,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst returned to adaptive background across 3 sweeps."
+        },
+        {
+          "seq": 7,
+          "t_sec": 1.716,
+          "frame": 26,
+          "kind": "ONSET",
+          "salience": 0.688,
+          "measurement_uncertainty": 0.312,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "dirty_pages": 64,
+            "rate_pg_s": 969.7,
+            "seq_frac": 1.0,
+            "entropy_norm": 0.091,
+            "burst_thr_pg": 6.0,
+            "minflt_per_s": 0.0
+          },
+          "baseline": {
+            "log_rate": 4.311,
+            "seq_frac": 0.627,
+            "entropy_norm": 0.057,
+            "turnover": 0.627,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst emerged above adaptive background."
+        },
+        {
+          "seq": 8,
+          "t_sec": 1.914,
+          "frame": 29,
+          "kind": "CESSATION",
+          "salience": 0.5,
+          "measurement_uncertainty": 0.95,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "idle_frames": 3,
+            "prev_log_rate": 5.03
+          },
+          "baseline": {
+            "log_rate": 5.03,
+            "seq_frac": 0.731,
+            "entropy_norm": 0.066,
+            "turnover": 0.731,
+            "bg_median_pg": 0.0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst returned to adaptive background across 3 sweeps."
+        },
+        {
+          "seq": 9,
+          "t_sec": 2.244,
+          "frame": 34,
+          "kind": "ONSET",
+          "salience": 0.688,
+          "measurement_uncertainty": 0.294,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "dirty_pages": 64,
+            "rate_pg_s": 969.7,
+            "seq_frac": 1.0,
+            "entropy_norm": 0.091,
+            "burst_thr_pg": 6.0,
+            "minflt_per_s": 0.0
+          },
+          "baseline": {
+            "log_rate": 5.03,
+            "seq_frac": 0.731,
+            "entropy_norm": 0.066,
+            "turnover": 0.731,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst emerged above adaptive background."
+        },
+        {
+          "seq": 10,
+          "t_sec": 2.442,
+          "frame": 37,
+          "kind": "CESSATION",
+          "salience": 0.5,
+          "measurement_uncertainty": 0.95,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "idle_frames": 3,
+            "prev_log_rate": 5.547
+          },
+          "baseline": {
+            "log_rate": 5.547,
+            "seq_frac": 0.807,
+            "entropy_norm": 0.073,
+            "turnover": 0.807,
+            "bg_median_pg": 0.0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst returned to adaptive background across 3 sweeps."
+        },
+        {
+          "seq": 11,
+          "t_sec": 2.838,
+          "frame": 43,
+          "kind": "ONSET",
+          "salience": 0.688,
+          "measurement_uncertainty": 0.28,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "dirty_pages": 64,
+            "rate_pg_s": 969.7,
+            "seq_frac": 1.0,
+            "entropy_norm": 0.091,
+            "burst_thr_pg": 6.0,
+            "minflt_per_s": 0.0
+          },
+          "baseline": {
+            "log_rate": 5.547,
+            "seq_frac": 0.807,
+            "entropy_norm": 0.073,
+            "turnover": 0.807,
+            "bg_median_pg": 0.0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst emerged above adaptive background."
+        },
+        {
+          "seq": 12,
+          "t_sec": 3.036,
+          "frame": 46,
+          "kind": "CESSATION",
+          "salience": 0.5,
+          "measurement_uncertainty": 0.95,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "idle_frames": 3,
+            "prev_log_rate": 5.92
+          },
+          "baseline": {
+            "log_rate": 5.92,
+            "seq_frac": 0.861,
+            "entropy_norm": 0.078,
+            "turnover": 0.861,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst returned to adaptive background across 3 sweeps."
+        },
+        {
+          "seq": 13,
+          "t_sec": 3.366,
+          "frame": 51,
+          "kind": "ONSET",
+          "salience": 0.688,
+          "measurement_uncertainty": 0.27,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "dirty_pages": 64,
+            "rate_pg_s": 969.7,
+            "seq_frac": 1.0,
+            "entropy_norm": 0.091,
+            "burst_thr_pg": 6.0,
+            "minflt_per_s": 0.0
+          },
+          "baseline": {
+            "log_rate": 5.92,
+            "seq_frac": 0.861,
+            "entropy_norm": 0.078,
+            "turnover": 0.861,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst emerged above adaptive background."
+        },
+        {
+          "seq": 14,
+          "t_sec": 3.564,
+          "frame": 54,
+          "kind": "CESSATION",
+          "salience": 0.5,
+          "measurement_uncertainty": 0.95,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "idle_frames": 3,
+            "prev_log_rate": 6.188
+          },
+          "baseline": {
+            "log_rate": 6.188,
+            "seq_frac": 0.9,
+            "entropy_norm": 0.082,
+            "turnover": 0.9,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst returned to adaptive background across 3 sweeps."
+        },
+        {
+          "seq": 15,
+          "t_sec": 3.96,
+          "frame": 60,
+          "kind": "ONSET",
+          "salience": 0.688,
+          "measurement_uncertainty": 0.261,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "dirty_pages": 64,
+            "rate_pg_s": 969.7,
+            "seq_frac": 1.0,
+            "entropy_norm": 0.091,
+            "burst_thr_pg": 6.0,
+            "minflt_per_s": 0.0
+          },
+          "baseline": {
+            "log_rate": 6.188,
+            "seq_frac": 0.9,
+            "entropy_norm": 0.082,
+            "turnover": 0.9,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst emerged above adaptive background."
+        },
+        {
+          "seq": 16,
+          "t_sec": 4.158,
+          "frame": 63,
+          "kind": "CESSATION",
+          "salience": 0.5,
+          "measurement_uncertainty": 0.95,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "idle_frames": 3,
+            "prev_log_rate": 6.381
+          },
+          "baseline": {
+            "log_rate": 6.381,
+            "seq_frac": 0.928,
+            "entropy_norm": 0.084,
+            "turnover": 0.928,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst returned to adaptive background across 3 sweeps."
+        },
+        {
+          "seq": 17,
+          "t_sec": 4.62,
+          "frame": 70,
+          "kind": "ONSET",
+          "salience": 0.688,
+          "measurement_uncertainty": 0.254,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "dirty_pages": 64,
+            "rate_pg_s": 969.7,
+            "seq_frac": 1.0,
+            "entropy_norm": 0.091,
+            "burst_thr_pg": 6.0,
+            "minflt_per_s": 0.0
+          },
+          "baseline": {
+            "log_rate": 6.381,
+            "seq_frac": 0.928,
+            "entropy_norm": 0.084,
+            "turnover": 0.928,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst emerged above adaptive background."
+        },
+        {
+          "seq": 18,
+          "t_sec": 4.818,
+          "frame": 73,
+          "kind": "CESSATION",
+          "salience": 0.5,
+          "measurement_uncertainty": 0.95,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "idle_frames": 3,
+            "prev_log_rate": 6.52
+          },
+          "baseline": {
+            "log_rate": 6.52,
+            "seq_frac": 0.948,
+            "entropy_norm": 0.086,
+            "turnover": 0.948,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0
+          },
+          "note": "Activity burst returned to adaptive background across 3 sweeps."
+        },
+        {
+          "seq": 19,
+          "t_sec": 5.214,
+          "frame": 79,
+          "kind": "PERIODIC_LOCK",
+          "salience": 0.868,
+          "measurement_uncertainty": 0.248,
+          "interpretation_uncertainty": 0.105,
+          "evidence": {
+            "expected_period_s": 0.561,
+            "timing_std_s": 0.074,
+            "cv": 0.132,
+            "intervals": 8
+          },
+          "baseline": {
+            "log_rate": 6.52,
+            "seq_frac": 0.948,
+            "entropy_norm": 0.086,
+            "turnover": 0.948,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0,
+            "expected_period_s": 0.561,
+            "period_std_s": 0.074
+          },
+          "note": "Recurring burst rhythm established; matching bursts will recede."
+        },
+        {
+          "seq": 20,
+          "t_sec": 5.214,
+          "frame": 79,
+          "kind": "ONSET",
+          "salience": 0.688,
+          "measurement_uncertainty": 0.248,
+          "interpretation_uncertainty": 0.105,
+          "evidence": {
+            "dirty_pages": 64,
+            "rate_pg_s": 969.7,
+            "seq_frac": 1.0,
+            "entropy_norm": 0.091,
+            "burst_thr_pg": 6.0,
+            "minflt_per_s": 0.0
+          },
+          "baseline": {
+            "log_rate": 6.52,
+            "seq_frac": 0.948,
+            "entropy_norm": 0.086,
+            "turnover": 0.948,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0,
+            "expected_period_s": 0.561,
+            "period_std_s": 0.074
+          },
+          "note": "Activity burst emerged above adaptive background."
+        },
+        {
+          "seq": 21,
+          "t_sec": 8.382,
+          "frame": 127,
+          "kind": "AMBIGUOUS_GAP",
+          "salience": 0.68,
+          "measurement_uncertainty": 0.225,
+          "interpretation_uncertainty": 0.473,
+          "evidence": {
+            "observed_ioi_s": 0.33,
+            "expected_period_s": 0.563,
+            "ratio": 0.586,
+            "hypotheses": [
+              "temporary_interruption",
+              "period_change"
+            ]
+          },
+          "baseline": {
+            "log_rate": 6.828,
+            "seq_frac": 0.993,
+            "entropy_norm": 0.09,
+            "turnover": 0.993,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0,
+            "expected_period_s": 0.563,
+            "period_std_s": 0.072
+          },
+          "note": "Interval departed from locked rhythm; awaiting next beat to distinguish interruption vs period change."
+        },
+        {
+          "seq": 22,
+          "t_sec": 8.91,
+          "frame": 135,
+          "kind": "RECOVERY",
+          "salience": 0.78,
+          "measurement_uncertainty": 0.222,
+          "interpretation_uncertainty": 0.123,
+          "evidence": {
+            "resolved_from": "temporary_interruption",
+            "observed_ioi_s": 0.528,
+            "expected_period_s": 0.563,
+            "missed_before": 0
+          },
+          "baseline": {
+            "log_rate": 6.842,
+            "seq_frac": 0.995,
+            "entropy_norm": 0.09,
+            "turnover": 0.995,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0,
+            "expected_period_s": 0.563,
+            "period_std_s": 0.072
+          },
+          "note": "Competing hypotheses resolved: original rhythm resumed after temporary interruption."
+        },
+        {
+          "seq": 23,
+          "t_sec": 12.606,
+          "frame": 191,
+          "kind": "MISSING_BEAT",
+          "salience": 0.86,
+          "measurement_uncertainty": 0.95,
+          "interpretation_uncertainty": 0.355,
+          "evidence": {
+            "expected_t_s": 12.386,
+            "overdue_s": 0.22,
+            "expected_period_s": 0.572,
+            "timing_std_s": 0.083,
+            "missed_count": 1,
+            "hypotheses": [
+              "missing_beat",
+              "period_change",
+              "cessation"
+            ]
+          },
+          "baseline": {
+            "log_rate": 6.873,
+            "seq_frac": 0.999,
+            "entropy_norm": 0.091,
+            "turnover": 0.999,
+            "bg_median_pg": 0,
+            "bg_mad_pg": 0.0,
+            "burst_thr_pg": 6.0,
+            "expected_period_s": 0.572,
+            "period_std_s": 0.083
+          },
+          "note": "Expected activity burst failed to arrive (absence event; cause still ambiguous)."
+        }
+      ],
+      "suppressed": 10,
+      "raw_active": 22,
+      "rate_alerts": 18,
+      "naive": {
+        "locked": true,
+        "breaks": 1
+      }
+    },
+    "adv_spatial_const": {
+      "events": [],
+      "suppressed": 0,
+      "raw_active": 100,
+      "rate_alerts": 0,
+      "naive": {
+        "locked": false,
+        "breaks": 0
+      }
+    },
+    "adv_noisy_interp": {
+      "events": [
+        {
+          "seq": 1,
+          "t_sec": 0.528,
+          "frame": 8,
+          "kind": "ONSET",
+          "salience": 0.68,
+          "measurement_uncertainty": 0.493,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "dirty_pages": 59,
+            "rate_pg_s": 893.9,
+            "seq_frac": 1.0,
+            "entropy_norm": 0.24,
+            "burst_thr_pg": 16.0,
+            "minflt_per_s": 0.0
+          },
+          "baseline": {
+            "log_rate": 0.0,
+            "seq_frac": 0.0,
+            "entropy_norm": 0.0,
+            "turnover": 0.0,
+            "bg_median_pg": 10,
+            "bg_mad_pg": 1.5,
+            "burst_thr_pg": 16.0
+          },
+          "note": "Activity burst emerged above adaptive background."
+        },
+        {
+          "seq": 2,
+          "t_sec": 0.726,
+          "frame": 11,
+          "kind": "CESSATION",
+          "salience": 0.5,
+          "measurement_uncertainty": 0.579,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "idle_frames": 3,
+            "prev_log_rate": 1.903
+          },
+          "baseline": {
+            "log_rate": 1.903,
+            "seq_frac": 0.28,
+            "entropy_norm": 0.067,
+            "turnover": 0.233,
+            "bg_median_pg": 10.0,
+            "bg_mad_pg": 1.5,
+            "burst_thr_pg": 16.0
+          },
+          "note": "Activity burst returned to adaptive background across 3 sweeps."
+        },
+        {
+          "seq": 3,
+          "t_sec": 0.99,
+          "frame": 15,
+          "kind": "ONSET",
+          "salience": 0.676,
+          "measurement_uncertainty": 0.393,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "dirty_pages": 57,
+            "rate_pg_s": 863.6,
+            "seq_frac": 1.0,
+            "entropy_norm": 0.234,
+            "burst_thr_pg": 16.0,
+            "minflt_per_s": 0.0
+          },
+          "baseline": {
+            "log_rate": 1.903,
+            "seq_frac": 0.28,
+            "entropy_norm": 0.067,
+            "turnover": 0.233,
+            "bg_median_pg": 10.0,
+            "bg_mad_pg": 1.5,
+            "burst_thr_pg": 16.0
+          },
+          "note": "Activity burst emerged above adaptive background."
+        },
+        {
+          "seq": 4,
+          "t_sec": 1.188,
+          "frame": 18,
+          "kind": "CESSATION",
+          "salience": 0.5,
+          "measurement_uncertainty": 0.569,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "idle_frames": 3,
+            "prev_log_rate": 3.264
+          },
+          "baseline": {
+            "log_rate": 3.264,
+            "seq_frac": 0.482,
+            "entropy_norm": 0.114,
+            "turnover": 0.405,
+            "bg_median_pg": 10,
+            "bg_mad_pg": 1.5,
+            "burst_thr_pg": 16.0
+          },
+          "note": "Activity burst returned to adaptive background across 3 sweeps."
+        },
+        {
+          "seq": 5,
+          "t_sec": 1.518,
+          "frame": 23,
+          "kind": "ONSET",
+          "salience": 0.68,
+          "measurement_uncertainty": 0.345,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "dirty_pages": 59,
+            "rate_pg_s": 893.9,
+            "seq_frac": 1.0,
+            "entropy_norm": 0.24,
+            "burst_thr_pg": 16.0,
+            "minflt_per_s": 0.0
+          },
+          "baseline": {
+            "log_rate": 3.264,
+            "seq_frac": 0.482,
+            "entropy_norm": 0.114,
+            "turnover": 0.405,
+            "bg_median_pg": 10.0,
+            "bg_mad_pg": 1.5,
+            "burst_thr_pg": 16.0
+          },
+          "note": "Activity burst emerged above adaptive background."
+        },
+        {
+          "seq": 6,
+          "t_sec": 1.716,
+          "frame": 26,
+          "kind": "CESSATION",
+          "salience": 0.5,
+          "measurement_uncertainty": 0.507,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "idle_frames": 3,
+            "prev_log_rate": 4.253
+          },
+          "baseline": {
+            "log_rate": 4.253,
+            "seq_frac": 0.627,
+            "entropy_norm": 0.149,
+            "turnover": 0.524,
+            "bg_median_pg": 10,
+            "bg_mad_pg": 1.5,
+            "burst_thr_pg": 16.0
+          },
+          "note": "Activity burst returned to adaptive background across 3 sweeps."
+        },
+        {
+          "seq": 7,
+          "t_sec": 1.98,
+          "frame": 30,
+          "kind": "ONSET",
+          "salience": 0.676,
+          "measurement_uncertainty": 0.321,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "dirty_pages": 57,
+            "rate_pg_s": 863.6,
+            "seq_frac": 1.0,
+            "entropy_norm": 0.234,
+            "burst_thr_pg": 16.0,
+            "minflt_per_s": 0.0
+          },
+          "baseline": {
+            "log_rate": 4.253,
+            "seq_frac": 0.627,
+            "entropy_norm": 0.149,
+            "turnover": 0.524,
+            "bg_median_pg": 10,
+            "bg_mad_pg": 1.5,
+            "burst_thr_pg": 16.0
+          },
+          "note": "Activity burst emerged above adaptive background."
+        },
+        {
+          "seq": 8,
+          "t_sec": 2.178,
+          "frame": 33,
+          "kind": "CESSATION",
+          "salience": 0.5,
+          "measurement_uncertainty": 0.523,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "idle_frames": 3,
+            "prev_log_rate": 4.956
+          },
+          "baseline": {
+            "log_rate": 4.956,
+            "seq_frac": 0.731,
+            "entropy_norm": 0.173,
+            "turnover": 0.615,
+            "bg_median_pg": 10.0,
+            "bg_mad_pg": 1.5,
+            "burst_thr_pg": 16.0
+          },
+          "note": "Activity burst returned to adaptive background across 3 sweeps."
+        },
+        {
+          "seq": 9,
+          "t_sec": 2.508,
+          "frame": 38,
+          "kind": "ONSET",
+          "salience": 0.68,
+          "measurement_uncertainty": 0.3,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "dirty_pages": 59,
+            "rate_pg_s": 893.9,
+            "seq_frac": 1.0,
+            "entropy_norm": 0.24,
+            "burst_thr_pg": 16.0,
+            "minflt_per_s": 0.0
+          },
+          "baseline": {
+            "log_rate": 4.956,
+            "seq_frac": 0.731,
+            "entropy_norm": 0.173,
+            "turnover": 0.615,
+            "bg_median_pg": 10,
+            "bg_mad_pg": 1.5,
+            "burst_thr_pg": 16.0
+          },
+          "note": "Activity burst emerged above adaptive background."
+        },
+        {
+          "seq": 10,
+          "t_sec": 2.706,
+          "frame": 41,
+          "kind": "CESSATION",
+          "salience": 0.5,
+          "measurement_uncertainty": 0.475,
+          "interpretation_uncertainty": 0.36,
+          "evidence": {
+            "idle_frames": 3,
+            "prev_log_rate": 5.471
+          },
+          "baseline": {
+            "log_rate": 5.471,
+            "seq_frac": 0.807,
+            "entropy_norm": 0.192,
+            "turnover": 0.675,
+            "bg_median_pg": 10.0,
+            "bg_mad_pg": 1.5,
+            "burst_thr_pg": 16.0
+          },
+          "note": "Activity burst returned to adaptive background across 3 sweeps."
+        },
+        {
+          "seq": 11,
+          "t_sec": 2.97,
+          "frame": 45,
+          "kind": "PERIODIC_LOCK",
+          "salience": 0.934,
+          "measurement_uncertainty": 0.289,
+          "interpretation_uncertainty": 0.08,
+          "evidence": {
+            "expected_period_s": 0.488,
+            "timing_std_s": 0.032,
+            "cv": 0.066,
+            "intervals": 5
+          },
+          "baseline": {
+            "log_rate": 5.471,
+            "seq_frac": 0.807,
+            "entropy_norm": 0.192,
+            "turnover": 0.675,
+            "bg_median_pg": 10,
+            "bg_mad_pg": 1.5,
+            "burst_thr_pg": 16.0,
+            "expected_period_s": 0.488,
+            "period_std_s": 0.032
+          },
+          "note": "Recurring burst rhythm established; matching bursts will recede."
+        },
+        {
+          "seq": 12,
+          "t_sec": 2.97,
+          "frame": 45,
+          "kind": "ONSET",
+          "salience": 0.676,
+          "measurement_uncertainty": 0.289,
+          "interpretation_uncertainty": 0.08,
+          "evidence": {
+            "dirty_pages": 57,
+            "rate_pg_s": 863.6,
+            "seq_frac": 1.0,
+            "entropy_norm": 0.234,
+            "burst_thr_pg": 16.0,
+            "minflt_per_s": 0.0
+          },
+          "baseline": {
+            "log_rate": 5.471,
+            "seq_frac": 0.807,
+            "entropy_norm": 0.192,
+            "turnover": 0.675,
+            "bg_median_pg": 10,
+            "bg_mad_pg": 1.5,
+            "burst_thr_pg": 16.0,
+            "expected_period_s": 0.488,
+            "period_std_s": 0.032
+          },
+          "note": "Activity burst emerged above adaptive background."
+        },
+        {
+          "seq": 13,
+          "t_sec": 4.752,
+          "frame": 72,
+          "kind": "MISSING_BEAT",
+          "salience": 0.86,
+          "measurement_uncertainty": 0.483,
+          "interpretation_uncertainty": 0.272,
+          "evidence": {
+            "expected_t_s": 4.523,
+            "overdue_s": 0.229,
+            "expected_period_s": 0.497,
+            "timing_std_s": 0.032,
+            "missed_count": 1,
+            "hypotheses": [
+              "missing_beat",
+              "period_change",
+              "cessation"
+            ]
+          },
+          "baseline": {
+            "log_rate": 6.292,
+            "seq_frac": 0.928,
+            "entropy_norm": 0.22,
+            "turnover": 0.779,
+            "bg_median_pg": 10,
+            "bg_mad_pg": 1.5,
+            "burst_thr_pg": 16.0,
+            "expected_period_s": 0.497,
+            "period_std_s": 0.032
+          },
+          "note": "Expected activity burst failed to arrive (absence event; cause still ambiguous)."
+        },
+        {
+          "seq": 14,
+          "t_sec": 5.016,
+          "frame": 76,
+          "kind": "AMBIGUOUS_GAP",
+          "salience": 0.68,
+          "measurement_uncertainty": 0.261,
+          "interpretation_uncertainty": 0.402,
+          "evidence": {
+            "observed_ioi_s": 0.99,
+            "expected_period_s": 0.497,
+            "ratio": 1.991,
+            "hypotheses": [
+              "temporary_interruption",
+              "period_doubling"
+            ]
+          },
+          "baseline": {
+            "log_rate": 6.292,
+            "seq_frac": 0.928,
+            "entropy_norm": 0.22,
+            "turnover": 0.779,
+            "bg_median_pg": 10,
+            "bg_mad_pg": 1.5,
+            "burst_thr_pg": 16.0,
+            "expected_period_s": 0.497,
+            "period_std_s": 0.032
+          },
+          "note": "Interval departed from locked rhythm; awaiting next beat to distinguish interruption vs period change."
+        },
+        {
+          "seq": 15,
+          "t_sec": 5.478,
+          "frame": 83,
+          "kind": "RECOVERY",
+          "salience": 0.78,
+          "measurement_uncertainty": 0.254,
+          "interpretation_uncertainty": 0.08,
+          "evidence": {
+            "resolved_from": "temporary_interruption",
+            "observed_ioi_s": 0.462,
+            "expected_period_s": 0.497,
+            "missed_before": 1
+          },
+          "baseline": {
+            "log_rate": 6.429,
+            "seq_frac": 0.948,
+            "entropy_norm": 0.225,
+            "turnover": 0.797,
+            "bg_median_pg": 10,
+            "bg_mad_pg": 1.5,
+            "burst_thr_pg": 16.0,
+            "expected_period_s": 0.497,
+            "period_std_s": 0.032
+          },
+          "note": "Competing hypotheses resolved: original rhythm resumed after temporary interruption."
+        },
+        {
+          "seq": 16,
+          "t_sec": 9.702,
+          "frame": 147,
+          "kind": "MISSING_BEAT",
+          "salience": 0.86,
+          "measurement_uncertainty": 0.449,
+          "interpretation_uncertainty": 0.271,
+          "evidence": {
+            "expected_t_s": 9.473,
+            "overdue_s": 0.229,
+            "expected_period_s": 0.497,
+            "timing_std_s": 0.031,
+            "missed_count": 1,
+            "hypotheses": [
+              "missing_beat",
+              "period_change",
+              "cessation"
+            ]
+          },
+          "baseline": {
+            "log_rate": 6.75,
+            "seq_frac": 0.996,
+            "entropy_norm": 0.236,
+            "turnover": 0.841,
+            "bg_median_pg": 10,
+            "bg_mad_pg": 1.5,
+            "burst_thr_pg": 16.0,
+            "expected_period_s": 0.497,
+            "period_std_s": 0.031
+          },
+          "note": "Expected activity burst failed to arrive (absence event; cause still ambiguous)."
+        }
+      ],
+      "suppressed": 9,
+      "raw_active": 151,
+      "rate_alerts": 8,
+      "naive": {
+        "locked": false,
+        "breaks": 0
+      }
+    }
+  },
+  "lock_blocked": [
+    "Another Afferent sampler already holds the clear_refs lock for PID 187217 (/tmp/afferent-clear_refs-187217.lock)."
+  ]
+}

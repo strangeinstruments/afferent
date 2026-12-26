@@ -1,48 +1,51 @@
 #!/usr/bin/env python3
-"""Afferent v0.2 — The Missing Beat (Strange Instruments Exp. 002).
+"""Afferent v0.3 — The Living Environment (Strange Instruments Exp. 003).
 
-Zero-LLM, zero-neural, zero-dependency perceptual transducer for Linux
-computational observations (Kilburn .kbtape recordings or live /proc/<pid>).
+Minimal, zero-dependency, non-neural perceptual transducer for Linux 4 KiB
+page-write observations (Kilburn .kbtape recordings or live /proc/<pid>).
 
-FROZEN DETECTION PARAMETERS (set before running blind suite):
-  - ONSET_MIN_PAGES         = 2
-  - CESSATION_IDLE_FRAMES   = 3
-  - LOCK_MIN_INTERVALS      = 3   (4 bursts)
-  - LOCK_MAX_CV             = 0.22
+FROZEN PARAMETERS (do not tune against the independent test corpus):
+  - BG_WINDOW               = 45 sweeps (~3 s at 15 Hz)
+  - BG_MAD_MULT             = 3.5 (floor delta = 6 pages, floor abs = 4 pages)
+  - LONG_WINDOW             = 180 sweeps (gradual background drift check)
+  - LOCK_MIN_INTERVALS      = 5   (6 bursts)
+  - LOCK_MAX_CV             = 0.18
   - MISS_SIGMA_MULT         = 2.6 (floor grace = 0.18 s)
-  - BREAK_SIGMA_MULT        = 3.2 (floor grace = 0.22 s)
-  - RECOVERY_MATCH_BEATS    = 2
+  - BREAK_SIGMA_MULT        = 3.0 (floor grace = 0.16 s)
+  - PERM_CESSATION_MISSES   = 3
   - SPATIAL_TURNOVER_THR    = 0.78
-  - SMALL_SIG_MIN_PAGES     = 4   (adaptive confidence mode requires 2-sweep persistence)
-  - FIXED_FLOOR_PAGES       = 16  (ablation mode for comparison)
+  - ADAPTIVE_PERSIST_FRAMES = 2
 """
 import argparse
 import collections
-import ctypes
 import fcntl
 import json
 import math
 import os
 import resource
+import statistics
 import struct
 import sys
 import time
 from dataclasses import dataclass, asdict
 from typing import Dict, List, Optional, Tuple
 
-# ---------------------------------------------------------------------------
-# Frozen Parameters
-# ---------------------------------------------------------------------------
 FROZEN = {
-    "onset_min_pages": 2,
+    "bg_window": 45,
+    "bg_mad_mult": 3.5,
+    "bg_floor_delta": 6.0,
+    "bg_floor_abs": 4.0,
+    "long_window": 180,
+    "drift_min_frames": 35,
+    "drift_ratio_thr": 1.65,
     "cessation_idle_frames": 3,
     "lock_min_intervals": 5,
     "lock_max_cv": 0.18,
     "miss_sigma_mult": 2.6,
     "miss_grace_floor_s": 0.18,
-    "break_sigma_mult": 3.2,
-    "break_grace_floor_s": 0.22,
-    "recovery_match_beats": 2,
+    "break_sigma_mult": 3.0,
+    "break_grace_floor_s": 0.16,
+    "perm_cessation_misses": 3,
     "spatial_turnover_thr": 0.78,
     "spatial_cooldown_frames": 8,
     "rhythm_cooldown_frames": 8,
@@ -163,25 +166,32 @@ class SensoryEvent:
     frame: int
     kind: str
     salience: float
-    measurement_uncertainty: float      # uncertainty about the raw observation (sample size / page count)
-    interpretation_uncertainty: float   # uncertainty about the pattern / expectation (CV / stability)
+    measurement_uncertainty: float
+    interpretation_uncertainty: float
     evidence: dict
     baseline: dict
     note: str
 
 
 class AfferentTransducer:
-    """Online, zero-LLM sensory adaptation + second-order temporal expectation."""
+    """Online, zero-LLM sensory adaptation with robust MAD background & competing expectations."""
 
     def __init__(self, target: str, spatial_mode: str = "adaptive"):
-        """spatial_mode: 'adaptive' (confidence + 2-sweep persistence) | 'fixed_floor' (>=16 pg) | 'raw'."""
         self.target = target
         self.spatial_mode = spatial_mode
 
+        # Adaptive robust background estimator (median + k*MAD)
+        self.bg_window: collections.deque = collections.deque(maxlen=FROZEN["bg_window"])
+        self.long_window: collections.deque = collections.deque(maxlen=FROZEN["long_window"])
+        self.bg_median = 0.0
+        self.bg_mad = 0.0
+        self.burst_thr = FROZEN["bg_floor_abs"]
+        self.initial_bg_ref: Optional[float] = None
+        self.drift_emitted = False
+
+        # Activity state
         self.active = False
         self.idle_streak = 0
-        self.pending_spatial_frames = 0
-        self.pending_spatial_centroid = None
         self.stable_streak = 0
         self.habituated = False
         self.habituation_gain = 1.0
@@ -196,32 +206,34 @@ class AfferentTransducer:
         self.n_active_obs = 0
         self.ewma = {"log_rate": 0.0, "seq_frac": 0.0, "entropy_norm": 0.0, "turnover": 0.0}
         self.ewvar = {"log_rate": 0.5, "seq_frac": 0.05, "entropy_norm": 0.05, "turnover": 0.05}
+        self.ewma_centroid = 0.0
         self.cusum_pos = 0.0
 
-        # Second-order temporal expectation (burst inter-onset intervals)
+        # Second-order temporal expectation + competing hypotheses
         self.last_onset_t: Optional[float] = None
         self.iois: collections.deque = collections.deque(maxlen=8)
         self.periodic_locked = False
-        self.expected_period: float = 0.0
-        self.period_std: float = 0.0
-        self.period_cv: float = 1.0
-        self.disrupted = False          # True after MISSING_BEAT or RHYTHM_BREAK
-        self.missed_this_gap = 0
+        self.expected_period = 0.0
+        self.period_std = 0.0
+        self.period_cv = 1.0
         self.next_expected_t: Optional[float] = None
-        self.recovery_matches = 0
-        self.last_burst_suppressed = 0
+        self.missed_this_gap = 0
+        self.permanently_ceased = False
+        self.suppressed_bursts = 0
 
-        # Adaptive small-scale spatial shift confirmation state
+        # Explicit competing-hypothesis state when a gap or anomalous interval occurs
+        self.pending_ambig = False
+        self.ambig_candidate_ioi = 0.0
+        self.ambig_missed_before = 0
+        self.ambig_started_t = 0.0
+
+        # Adaptive small-scale spatial shift confirmation
         self.pending_spatial_frames = 0
         self.pending_spatial_centroid: Optional[float] = None
-        self.pending_spatial_dirty = 0
-        self.ewma_centroid = 0.0
 
     def _unc(self, dirty_pages: int, interp_extra: float = 0.0) -> Tuple[float, float]:
-        # Measurement uncertainty shrinks with page count & observation history.
         m_unc = max(0.05, min(0.95, 0.55 / math.sqrt(max(1, dirty_pages) / 4.0)
                                     + 0.35 / math.sqrt(self.n_active_obs + 1.0)))
-        # Interpretation uncertainty reflects baseline stability / rhythm irregularity.
         i_unc = max(0.08, min(0.95, (self.period_cv if self.periodic_locked else 0.45) * 0.8 + interp_extra))
         return round(m_unc, 3), round(i_unc, 3)
 
@@ -230,6 +242,9 @@ class AfferentTransducer:
         self.seq += 1
         m_unc, i_unc = self._unc(dirty_pages, interp_extra)
         base = {k: round(v, 3) for k, v in self.ewma.items()}
+        base["bg_median_pg"] = round(self.bg_median, 1)
+        base["bg_mad_pg"] = round(self.bg_mad, 1)
+        base["burst_thr_pg"] = round(self.burst_thr, 1)
         if self.periodic_locked:
             base["expected_period_s"] = round(self.expected_period, 3)
             base["period_std_s"] = round(self.period_std, 3)
@@ -245,6 +260,53 @@ class AfferentTransducer:
             baseline=base,
             note=note,
         )
+
+    def _update_background(self, dirty_pages: int, t_sec: float, events: List[SensoryEvent]):
+        """Robust median + k*MAD background estimation that refuses to swallow genuine bursts
+        while tracking slow sustained drift via a secondary long window."""
+        self.long_window.append(dirty_pages)
+
+        if len(self.bg_window) < 6:
+            # Cold-start: seed conservatively from lowest observed values so early bursts don't poison baseline.
+            self.bg_window.append(dirty_pages)
+        else:
+            # Only feed frames within bg_med + 2.0*mad (or lower) into background so periodic bursts stay visible!
+            cap = self.bg_median + max(4.0, 2.0 * self.bg_mad)
+            if dirty_pages <= cap:
+                self.bg_window.append(dirty_pages)
+            else:
+                # Tiny slow trickle prevents permanent lock-out if the true background jumps permanently.
+                self.bg_window.append(min(dirty_pages, cap + 1.0))
+
+        # Use lower-half-friendly median so a 20-30% duty cycle burst stays cleanly above threshold
+        vals = sorted(self.bg_window)
+        med = statistics.median(vals)
+        abs_devs = [abs(v - med) for v in vals]
+        mad = 1.4826 * statistics.median(abs_devs)
+        self.bg_median = med
+        self.bg_mad = mad
+        self.burst_thr = max(
+            FROZEN["bg_floor_abs"],
+            med + max(FROZEN["bg_floor_delta"], FROZEN["bg_mad_mult"] * mad),
+        )
+
+        # Gradual sustained background drift check (prevents silent adaptation from hiding real growth!)
+        if len(self.long_window) >= FROZEN["drift_min_frames"]:
+            l_vals = list(self.long_window)
+            first_q = statistics.median(l_vals[: len(l_vals) // 3])
+            last_q = statistics.median(l_vals[-len(l_vals) // 3 :])
+            if self.initial_bg_ref is None:
+                self.initial_bg_ref = first_q
+            if not self.drift_emitted and last_q >= max(self.initial_bg_ref + 8.0, self.initial_bg_ref * FROZEN["drift_ratio_thr"]):
+                self.drift_emitted = True
+                events.append(self._emit(
+                    t_sec, "DRIFT", min(1.0, (last_q - self.initial_bg_ref) / max(10.0, self.initial_bg_ref)),
+                    dirty_pages,
+                    {"initial_bg_pg": round(self.initial_bg_ref, 1), "recent_bg_pg": round(last_q, 1),
+                     "ratio": round(last_q / max(1.0, self.initial_bg_ref), 2)},
+                    "Sustained gradual upward drift in background dirty-page activity.",
+                    interp_extra=0.10
+                ))
 
     def _z(self, key: str, val: float, min_std: float) -> float:
         std = max(min_std, math.sqrt(max(0.0, self.ewvar[key])))
@@ -263,8 +325,7 @@ class AfferentTransducer:
             self.ewma_centroid = (1.0 - a) * self.ewma_centroid + a * feat["centroid"]
         self.n_active_obs += 1
 
-    def _compute_ioi_stats(self) -> Tuple[float, float, float]:
-        vals = list(self.iois)
+    def _ioi_stats(self, vals: List[float]) -> Tuple[float, float, float]:
         mean = sum(vals) / len(vals)
         var = sum((x - mean) ** 2 for x in vals) / len(vals)
         std = math.sqrt(var)
@@ -272,7 +333,6 @@ class AfferentTransducer:
         return mean, std, cv
 
     def _handle_burst_onset(self, t_sec: float, feat: dict, events: List[SensoryEvent]):
-        """Second-order temporal expectation update on each burst onset."""
         if self.last_onset_t is None:
             self.last_onset_t = t_sec
             return
@@ -282,96 +342,118 @@ class AfferentTransducer:
         if ioi < 0.08:
             return
 
+        # Re-awaken after permanent cessation cleanly
+        if self.permanently_ceased:
+            self.permanently_ceased = False
+            self.periodic_locked = False
+            self.pending_ambig = False
+            self.iois.clear()
+            self.iois.append(ioi)
+            events.append(self._emit(
+                t_sec, "ONSET", min(1.0, feat["log_rate"] / 10.0), feat["dirty_pages"],
+                {"dirty_pages": feat["dirty_pages"], "after_permanent_cessation": True},
+                "Activity resumed after extended cessation; rhythm model reset."
+            ))
+            return
+
         if not self.periodic_locked:
             self.iois.append(ioi)
             if len(self.iois) >= FROZEN["lock_min_intervals"]:
-                mean, std, cv = self._compute_ioi_stats()
+                mean, std, cv = self._ioi_stats(list(self.iois))
                 if cv <= FROZEN["lock_max_cv"]:
                     self.periodic_locked = True
                     self.expected_period = mean
-                    self.period_std = std
+                    self.period_std = max(0.015, std)
                     self.period_cv = cv
-                    self.disrupted = False
                     self.missed_this_gap = 0
+                    self.pending_ambig = False
                     self.next_expected_t = t_sec + mean
-                    self.recovery_matches = 0
                     events.append(self._emit(
                         t_sec, "PERIODIC_LOCK", min(1.0, 1.0 - cv), feat["dirty_pages"],
                         {"expected_period_s": mean, "timing_std_s": std, "cv": cv, "intervals": len(self.iois)},
-                        "Recurring burst rhythm established; subsequent matching bursts will be suppressed."
+                        "Recurring burst rhythm established; matching bursts will recede."
                     ))
             return
 
-        # Already locked — check whether this beat matches expectation!
         grace = max(FROZEN["break_grace_floor_s"], FROZEN["break_sigma_mult"] * self.period_std)
         dev = abs(ioi - self.expected_period)
-        # Check if it's an exact multiple after a missed beat (on-time recovery!)
-        near_multiple = (self.missed_this_gap > 0 and
-                         abs(ioi - self.expected_period * (self.missed_this_gap + 1)) <= grace)
 
-        if near_multiple or (self.missed_this_gap > 0 and dev <= grace):
-            self.recovery_matches += 1
-            self.next_expected_t = t_sec + self.expected_period
-            if self.recovery_matches >= FROZEN["recovery_match_beats"] or near_multiple:
+        # --- Resolve competing hypotheses if currently ambiguous! ---
+        if self.pending_ambig:
+            matches_old = abs(ioi - self.expected_period) <= grace
+            matches_new = abs(ioi - self.ambig_candidate_ioi) <= max(0.14, 0.22 * self.ambig_candidate_ioi)
+
+            if matches_old:
                 events.append(self._emit(
-                    t_sec, "RECOVERY", 0.72, feat["dirty_pages"],
-                    {"observed_ioi_s": ioi, "expected_period_s": self.expected_period,
-                     "missed_before": self.missed_this_gap},
-                    "Established periodic rhythm resumed."
+                    t_sec, "RECOVERY", 0.78, feat["dirty_pages"],
+                    {"resolved_from": "temporary_interruption", "observed_ioi_s": ioi,
+                     "expected_period_s": self.expected_period, "missed_before": self.ambig_missed_before},
+                    "Competing hypotheses resolved: original rhythm resumed after temporary interruption."
                 ))
-                self.disrupted = False
+                self.pending_ambig = False
                 self.missed_this_gap = 0
-                self.recovery_matches = 0
+                self.next_expected_t = t_sec + self.expected_period
+                return
+
+            if matches_new:
+                old_p = self.expected_period
+                new_p = 0.5 * (self.ambig_candidate_ioi + ioi)
+                ratio = new_p / max(old_p, 1e-4)
+                subtype = ("period_doubling" if 1.75 <= ratio <= 2.25
+                           else ("period_halving" if 0.42 <= ratio <= 0.58 else "period_shift"))
+                events.append(self._emit(
+                    t_sec, "RHYTHM_BREAK", min(1.0, abs(new_p - old_p) / max(old_p, 0.1)),
+                    feat["dirty_pages"],
+                    {"resolved_from": subtype, "old_period_s": old_p, "new_period_s": new_p,
+                     "ratio": ratio, "confirmed_intervals": 2},
+                    f"Competing hypotheses resolved: sustained {subtype} confirmed across 2 beats."
+                ))
+                self.expected_period = new_p
+                self.period_std = max(0.02, abs(ioi - self.ambig_candidate_ioi) * 0.5)
+                self.period_cv = self.period_std / max(new_p, 1e-4)
+                self.iois.clear()
+                self.iois.extend([self.ambig_candidate_ioi, ioi])
+                self.pending_ambig = False
+                self.missed_this_gap = 0
+                self.next_expected_t = t_sec + new_p
+                return
+
+            # Still ambiguous — update candidate
+            self.ambig_candidate_ioi = ioi
+            self.next_expected_t = t_sec + max(self.expected_period, ioi)
             return
 
+        # --- Locked & NOT ambiguous ---
         if dev <= grace:
-            # Expected beat arrived — suppress ONSET chatter & gently track gradual drift!
-            self.last_burst_suppressed += 1
+            # Beat arrived on schedule — suppress chatter & gently track gradual drift!
+            self.suppressed_bursts += 1
             self.iois.append(ioi)
-            # Slow EMA update allows gradual drift tracking without breaking lock
             self.expected_period = 0.88 * self.expected_period + 0.12 * ioi
-            _, std, cv = self._compute_ioi_stats()
+            _, std, cv = self._ioi_stats(list(self.iois))
             self.period_std = max(0.015, 0.85 * self.period_std + 0.15 * std)
             self.period_cv = cv
-            self.next_expected_t = t_sec + self.expected_period
-            if self.disrupted:
-                self.recovery_matches += 1
-                if self.recovery_matches >= FROZEN["recovery_match_beats"]:
-                    events.append(self._emit(
-                        t_sec, "RECOVERY", 0.70, feat["dirty_pages"],
-                        {"observed_ioi_s": ioi, "expected_period_s": self.expected_period},
-                        "Established periodic rhythm resumed."
-                    ))
-                    self.disrupted = False
-                    self.recovery_matches = 0
-        else:
-            # Genuine abrupt rhythm break!
-            self.disrupted = True
-            self.recovery_matches = 0
             self.missed_this_gap = 0
-            old_p = self.expected_period
-            self.iois.append(ioi)
-            events.append(self._emit(
-                t_sec, "RHYTHM_BREAK", min(1.0, dev / max(old_p, 0.1)), feat["dirty_pages"],
-                {"observed_ioi_s": ioi, "expected_period_s": old_p, "delta_s": ioi - old_p,
-                 "timing_std_s": self.period_std},
-                "Burst interval departed abruptly from locked rhythm."
-            ))
-            # Check if the last few intervals already form a new steady rhythm
-            if len(self.iois) >= FROZEN["lock_min_intervals"]:
-                tail = list(self.iois)[-FROZEN["lock_min_intervals"]:]
-                t_mean = sum(tail) / len(tail)
-                t_std = math.sqrt(sum((x - t_mean) ** 2 for x in tail) / len(tail))
-                t_cv = t_std / max(t_mean, 1e-4)
-                if t_cv <= FROZEN["lock_max_cv"]:
-                    self.expected_period = t_mean
-                    self.period_std = max(0.015, t_std)
-                    self.period_cv = t_cv
-                    self.next_expected_t = t_sec + t_mean
-                else:
-                    self.next_expected_t = t_sec + ioi
-            else:
-                self.next_expected_t = t_sec + ioi
+            self.next_expected_t = t_sec + self.expected_period
+            return
+
+        # Anomalous interval (either missing-beat recovery OR sudden period doubling/halving/shift!)
+        # Enter explicit competing-hypothesis state instead of guessing prematurely!
+        ratio = ioi / max(self.expected_period, 1e-4)
+        self.pending_ambig = True
+        self.ambig_candidate_ioi = ioi
+        self.ambig_missed_before = self.missed_this_gap
+        self.ambig_started_t = t_sec
+        self.missed_this_gap = 0
+        self.next_expected_t = t_sec + max(self.expected_period, ioi)
+        hyps = ["temporary_interruption", "period_doubling" if 1.75 <= ratio <= 2.25
+                else ("period_halving" if 0.42 <= ratio <= 0.58 else "period_change")]
+        events.append(self._emit(
+            t_sec, "AMBIGUOUS_GAP", 0.68, feat["dirty_pages"],
+            {"observed_ioi_s": ioi, "expected_period_s": self.expected_period,
+             "ratio": ratio, "hypotheses": hyps},
+            "Interval departed from locked rhythm; awaiting next beat to distinguish interruption vs period change.",
+            interp_extra=0.35
+        ))
 
     def observe(self, t_sec: float, dirty: List[int], n_addr: int,
                 minflt_per_s: float = 0.0) -> List[SensoryEvent]:
@@ -380,28 +462,40 @@ class AfferentTransducer:
         events: List[SensoryEvent] = []
 
         feat = extract_features(dirty, self.prev_dirty_set, n_addr, dt)
-        is_active_now = feat["dirty_pages"] >= FROZEN["onset_min_pages"]
+        self._update_background(feat["dirty_pages"], t_sec, events)
 
-        # --- Check for MISSING_BEAT while locked (noticing something that did NOT happen!) ---
-        if self.periodic_locked and self.next_expected_t is not None and not is_active_now:
+        # Burst detection uses adaptive median + k*MAD threshold (ignores steady interpreter noise!).
+        is_burst_now = feat["dirty_pages"] >= self.burst_thr
+
+        # --- Check for MISSING_BEAT / PERMANENT_CESSATION while locked & quiescent ---
+        if self.periodic_locked and not self.permanently_ceased and self.next_expected_t is not None and not is_burst_now:
             grace = max(FROZEN["miss_grace_floor_s"], FROZEN["miss_sigma_mult"] * self.period_std)
             if t_sec > self.next_expected_t + grace:
                 self.missed_this_gap += 1
-                self.disrupted = True
-                self.recovery_matches = 0
                 overdue = t_sec - self.next_expected_t
                 exp_t = self.next_expected_t
-                events.append(self._emit(
-                    t_sec, "MISSING_BEAT", min(1.0, 0.78 + 0.08 * self.missed_this_gap), 0,
-                    {"expected_t_s": exp_t, "overdue_s": overdue, "expected_period_s": self.expected_period,
-                     "timing_std_s": self.period_std, "missed_count": self.missed_this_gap},
-                    "Expected activity burst failed to arrive within timing window (absence event).",
-                    interp_extra=0.05
-                ))
+                if self.missed_this_gap == 1:
+                    events.append(self._emit(
+                        t_sec, "MISSING_BEAT", 0.86, feat["dirty_pages"],
+                        {"expected_t_s": exp_t, "overdue_s": overdue, "expected_period_s": self.expected_period,
+                         "timing_std_s": self.period_std, "missed_count": self.missed_this_gap,
+                         "hypotheses": ["missing_beat", "period_change", "cessation"]},
+                        "Expected activity burst failed to arrive (absence event; cause still ambiguous).",
+                        interp_extra=0.22
+                    ))
+                elif self.missed_this_gap >= FROZEN["perm_cessation_misses"]:
+                    self.permanently_ceased = True
+                    events.append(self._emit(
+                        t_sec, "PERMANENT_CESSATION", 0.92, feat["dirty_pages"],
+                        {"missed_count": self.missed_this_gap, "expected_period_s": self.expected_period,
+                         "silent_s": self.missed_this_gap * self.expected_period},
+                        "Multiple consecutive expected beats absent; rhythm classified as ceased.",
+                        interp_extra=0.10
+                    ))
                 self.next_expected_t += self.expected_period
 
-        # --- 1. Hysteretic ONSET / CESSATION (suppressed while locked to matching periodic rhythm!) ---
-        if is_active_now:
+        # --- 1. Hysteretic ONSET / CESSATION ---
+        if is_burst_now:
             self.idle_streak = 0
             if not self.active:
                 self.active = True
@@ -415,8 +509,8 @@ class AfferentTransducer:
                         t_sec, "ONSET", min(1.0, feat["log_rate"] / 10.0), feat["dirty_pages"],
                         {"dirty_pages": feat["dirty_pages"], "rate_pg_s": feat["rate_pg_s"],
                          "seq_frac": feat["seq_frac"], "entropy_norm": feat["entropy_norm"],
-                         "minflt_per_s": round(minflt_per_s, 1)},
-                        "Page-write activity emerged from quiescence (cause not inferred)."
+                         "burst_thr_pg": self.burst_thr, "minflt_per_s": round(minflt_per_s, 1)},
+                        "Activity burst emerged above adaptive background."
                     ))
                 self._update_baseline(feat, rate_mul=2.0)
                 self.prev_dirty_set = set(dirty)
@@ -433,16 +527,15 @@ class AfferentTransducer:
                 self.cusum_pos = 0.0
                 if not self.periodic_locked:
                     events.append(self._emit(
-                        t_sec, "CESSATION", 0.55, 0,
+                        t_sec, "CESSATION", 0.50, feat["dirty_pages"],
                         {"idle_frames": self.idle_streak, "prev_log_rate": self.ewma["log_rate"]},
-                        "Page-write activity subsided across 3 consecutive sweeps."
+                        "Activity burst returned to adaptive background across 3 sweeps."
                     ))
             self.prev_dirty_set = set(dirty)
             self.frame_idx += 1
             return events
 
-        # First check any pending small-scale spatial shift confirmation:
-        # Did the new displaced centroid STAY away from baseline on the next sweep?
+        # --- Pending small-scale spatial shift confirmation ---
         if self.pending_spatial_frames > 0 and self.pending_spatial_centroid is not None:
             if abs(feat["centroid"] - self.ewma_centroid) >= 0.08 and feat["dirty_pages"] >= 4:
                 self.pending_spatial_frames += 1
@@ -459,7 +552,6 @@ class AfferentTransducer:
                         "Small persistent working-set displacement confirmed across 2 sweeps.",
                         interp_extra=0.14
                     ))
-                    self.ewma_centroid = feat["centroid"]
                     self._update_baseline(feat, rate_mul=1.5)
                     self.prev_dirty_set = set(dirty)
                     self.frame_idx += 1
@@ -475,11 +567,9 @@ class AfferentTransducer:
             z_ent = abs(self._z("entropy_norm", feat["entropy_norm"], 0.10))
             d_seq = feat["seq_frac"] - self.ewma["seq_frac"]
             d_ent = feat["entropy_norm"] - self.ewma["entropy_norm"]
-
             surprise = max(z_rate * 0.55, z_seq * 0.90, z_ent * 0.85)
             self.cusum_pos = max(0.0, self.cusum_pos + surprise - 1.65)
 
-            # A. RHYTHM_CHANGE (access geometry shift, even at constant write rate!)
             if (abs(d_seq) >= 0.32 or abs(d_ent) >= 0.24) and \
                (self.frame_idx - self.last_event_frame["RHYTHM_CHANGE"] >= FROZEN["rhythm_cooldown_frames"]):
                 self.habituated = False
@@ -496,30 +586,22 @@ class AfferentTransducer:
                     "Access geometry changed (sequentiality/spread) relative to adapted baseline."
                 ))
                 self._update_baseline(feat, rate_mul=1.8)
-
-            # B. SPATIAL_SHIFT — compare adaptive confidence vs fixed minimum-page threshold
             elif feat["turnover"] >= FROZEN["spatial_turnover_thr"] and \
-                 self.ewma["turnover"] <= 0.45 and \
-                 z_rate < 1.8 and \
+                 self.ewma["turnover"] <= 0.45 and z_rate < 1.8 and \
                  (self.frame_idx - self.last_event_frame["SPATIAL_SHIFT"] >= FROZEN["spatial_cooldown_frames"]):
                 fire_spatial = False
                 sal = min(1.0, feat["turnover"] * 0.9)
-                interp_extra = 0.0
                 if self.spatial_mode == "raw":
                     fire_spatial = True
                 elif self.spatial_mode == "fixed_floor":
                     fire_spatial = (feat["dirty_pages"] >= FROZEN["fixed_floor_pages"])
                 else:
-                    # Adaptive confidence weighting: large shifts fire immediately;
-                    # small shifts (< 16 pg) wait to confirm displacement persists on the next sweep!
                     if feat["dirty_pages"] >= FROZEN["fixed_floor_pages"]:
                         fire_spatial = True
                     else:
                         self.pending_spatial_frames = 1
                         self.pending_spatial_centroid = feat["centroid"]
-                        self.pending_spatial_dirty = feat["dirty_pages"]
                 if fire_spatial:
-                    self.pending_spatial_frames = 0
                     self.habituated = False
                     self.habituation_gain = 1.0
                     self.stable_streak = 0
@@ -529,47 +611,41 @@ class AfferentTransducer:
                         {"dirty_pages": feat["dirty_pages"], "rate_pg_s": feat["rate_pg_s"],
                          "turnover": feat["turnover"], "centroid": feat["centroid"],
                          "spatial_mode": self.spatial_mode, "minflt_per_s": round(minflt_per_s, 1)},
-                        "Working set shifted while write rate stayed comparable.",
-                        interp_extra=interp_extra
+                        "Working set shifted while write rate stayed comparable."
                     ))
                     self._update_baseline(feat, rate_mul=1.5)
-                    self.ewma_centroid = feat["centroid"]
+            elif self.cusum_pos >= FROZEN["cusum_threshold"] and \
+                 (self.frame_idx - self.last_event_frame["NOVELTY"] >= FROZEN["novelty_cooldown_frames"]):
+                sal = min(1.0, self.cusum_pos / 6.0)
+                self.cusum_pos = 0.0
+                self.habituated = False
+                self.habituation_gain = 1.0
+                self.stable_streak = 0
+                self.last_event_frame["NOVELTY"] = self.frame_idx
+                events.append(self._emit(
+                    t_sec, "NOVELTY", sal, feat["dirty_pages"],
+                    {"dirty_pages": feat["dirty_pages"], "rate_pg_s": feat["rate_pg_s"],
+                     "z_rate": round(z_rate, 2), "z_seq": round(z_seq, 2), "z_ent": round(z_ent, 2)},
+                    "Sustained cumulative departure from adapted baseline (CUSUM)."
+                ))
+                self._update_baseline(feat, rate_mul=1.6)
             else:
-                self.pending_spatial_frames = 0
-                if self.cusum_pos >= FROZEN["cusum_threshold"] and \
-                   (self.frame_idx - self.last_event_frame["NOVELTY"] >= FROZEN["novelty_cooldown_frames"]):
-                    sal = min(1.0, self.cusum_pos / 6.0)
-                    self.cusum_pos = 0.0
-                    self.habituated = False
-                    self.habituation_gain = 1.0
-                    self.stable_streak = 0
-                    self.last_event_frame["NOVELTY"] = self.frame_idx
-                    events.append(self._emit(
-                        t_sec, "NOVELTY", sal, feat["dirty_pages"],
-                        {"dirty_pages": feat["dirty_pages"], "rate_pg_s": feat["rate_pg_s"],
-                         "z_rate": round(z_rate, 2), "z_seq": round(z_seq, 2), "z_ent": round(z_ent, 2),
-                         "minflt_per_s": round(minflt_per_s, 1)},
-                        "Sustained cumulative departure from adapted baseline (CUSUM trigger)."
-                    ))
-                    self._update_baseline(feat, rate_mul=1.6)
+                if surprise < 0.85:
+                    self.stable_streak += 1
+                    self.habituation_gain = max(0.05, self.habituation_gain * 0.88)
+                    if not self.habituated and self.stable_streak >= 14:
+                        self.habituated = True
+                        events.append(self._emit(
+                            t_sec, "HABITUATED", round(self.habituation_gain, 3), feat["dirty_pages"],
+                            {"stable_frames": self.stable_streak, "dirty_pages": feat["dirty_pages"],
+                             "seq_frac": feat["seq_frac"], "turnover": feat["turnover"]},
+                            "Repeated activity matches prediction; gain attenuated."
+                        ))
                 else:
-                    if surprise < 0.85:
-                        self.stable_streak += 1
-                        self.habituation_gain = max(0.05, self.habituation_gain * 0.88)
-                        if not self.habituated and self.stable_streak >= 14:
-                            self.habituated = True
-                            events.append(self._emit(
-                                t_sec, "HABITUATED", round(self.habituation_gain, 3), feat["dirty_pages"],
-                                {"stable_frames": self.stable_streak, "dirty_pages": feat["dirty_pages"],
-                                 "seq_frac": feat["seq_frac"], "turnover": feat["turnover"]},
-                                "Repeated activity matches prediction; gain attenuated."
-                            ))
-                    else:
-                        self.stable_streak = max(0, self.stable_streak - 2)
-                    self._update_baseline(feat, rate_mul=1.0)
+                    self.stable_streak = max(0, self.stable_streak - 2)
+                self._update_baseline(feat, rate_mul=1.0)
         else:
             self._update_baseline(feat, rate_mul=1.8)
-            self.ewma_centroid = feat["centroid"]
 
         self.prev_dirty_set = set(dirty)
         self.frame_idx += 1
@@ -593,118 +669,111 @@ def process_tape(path: str, spatial_mode: str = "adaptive") -> Tuple[dict, List[
         "frames": len(frames),
         "pages": len(addrs),
         "events": len(all_events),
-        "suppressed_bursts": tr.last_burst_suppressed,
+        "suppressed_bursts": tr.suppressed_bursts,
         "reduction_pct": round(100.0 * (1.0 - len(all_events) / max(1, len(frames))), 1),
         "process_ms": round(elapsed_ms, 2),
         "event_counts": counts,
     }, all_events
 
 
-# ---------------------------------------------------------------------------
-# Minimal headless live /proc/<pid> soft-dirty observer (no GUI needed!)
-# ---------------------------------------------------------------------------
-def _parse_rw_vmas(pid: int, max_pages: int = 16384) -> Tuple[List[int], int]:
-    """Return list of mapped writable 4 KiB page start addresses (bounded)."""
-    addrs: List[int] = []
-    with open(f"/proc/{pid}/maps", "r") as f:
-        for line in f:
-            parts = line.split()
-            if len(parts) < 2 or "w" not in parts[1]:
-                continue
-            s_hex, e_hex = parts[0].split("-")
-            s, e = int(s_hex, 16), int(e_hex, 16)
-            np = (e - s) // 4096
-            for k in range(np):
-                addrs.append(s + k * 4096)
-                if len(addrs) >= max_pages:
-                    return addrs, len(addrs)
-    return addrs, len(addrs)
-
-
 def live_observe(pid: int, duration_s: float = 8.0, hz: float = 15.0,
-                 spatial_mode: str = "adaptive") -> Tuple[dict, List[SensoryEvent]]:
-    """Headless soft-dirty live observation via /proc/<pid>/pagemap + clear_refs."""
-    clear_path = f"/proc/{pid}/clear_refs"
-    pm_path = f"/proc/{pid}/pagemap"
-    with open(clear_path, "w") as cf:
-        cf.write("4\n")
+                 spatial_mode: str = "adaptive", quiet: bool = False) -> Tuple[dict, List[SensoryEvent]]:
+    """Headless soft-dirty live observation with advisory clear_refs lockfile."""
+    lock_path = f"/tmp/afferent-clear_refs-{pid}.lock"
+    lock_f = open(lock_path, "w")
+    try:
+        fcntl.flock(lock_f.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        lock_f.close()
+        raise RuntimeError(f"Another Afferent sampler already holds the clear_refs lock for PID {pid} ({lock_path}).")
 
-    t_start = time.monotonic()
-    tr = AfferentTransducer(f"pid:{pid}", spatial_mode=spatial_mode)
-    events: List[SensoryEvent] = []
-    scan_ms: List[float] = []
-    frames = 0
-    interval = 1.0 / max(1.0, hz)
+    try:
+        clear_path = f"/proc/{pid}/clear_refs"
+        pm_path = f"/proc/{pid}/pagemap"
+        with open(clear_path, "w") as cf:
+            cf.write("4\n")
 
-    # Read VMA ranges once (compact writable regions)
-    ranges: List[Tuple[int, int, int]] = []  # (start_pfn_idx, count, base_idx)
-    total_pages = 0
-    with open(f"/proc/{pid}/maps", "r") as mf:
-        for line in mf:
-            parts = line.split()
-            if len(parts) < 2 or "w" not in parts[1]:
-                continue
-            s_hex, e_hex = parts[0].split("-")
-            s, e = int(s_hex, 16), int(e_hex, 16)
-            np = (e - s) // 4096
-            if np > 8192:
-                continue
-            ranges.append((s // 4096, np, total_pages))
-            total_pages += np
-            if total_pages >= 20000:
-                break
+        t_start = time.monotonic()
+        tr = AfferentTransducer(f"pid:{pid}", spatial_mode=spatial_mode)
+        events: List[SensoryEvent] = []
+        scan_ms: List[float] = []
+        frames = 0
+        interval = 1.0 / max(1.0, hz)
 
-    with open(pm_path, "rb", buffering=0) as pmf:
-        while True:
-            t_now = time.monotonic() - t_start
-            if t_now >= duration_s:
-                break
-            ts0 = time.perf_counter()
-            dirty: List[int] = []
-            try:
-                for pfn_off, np, base in ranges:
-                    pmf.seek(pfn_off * 8)
-                    buf = pmf.read(np * 8)
-                    for k in range(len(buf) // 8):
-                        (entry,) = struct.unpack_from("<Q", buf, k * 8)
-                        # bit 55 = soft-dirty, bit 63 = present
-                        if (entry & (1 << 55)) and (entry & (1 << 63)):
-                            dirty.append(base + k)
-                with open(clear_path, "w") as cf:
-                    cf.write("4\n")
-            except (ProcessLookupError, FileNotFoundError, OSError):
-                break
-            scan_ms.append((time.perf_counter() - ts0) * 1000.0)
-            evs = tr.observe(t_now, dirty, max(1, total_pages))
-            for e in evs:
-                print(json.dumps(asdict(e)), flush=True)
-            events.extend(evs)
-            frames += 1
-            time.sleep(max(0.0, interval - (time.monotonic() - t_start - t_now)))
+        ranges: List[Tuple[int, int, int]] = []
+        total_pages = 0
+        with open(f"/proc/{pid}/maps", "r") as mf:
+            for line in mf:
+                parts = line.split()
+                if len(parts) < 2 or "w" not in parts[1]:
+                    continue
+                s_hex, e_hex = parts[0].split("-")
+                s, e = int(s_hex, 16), int(e_hex, 16)
+                np = (e - s) // 4096
+                if np > 8192:
+                    continue
+                ranges.append((s // 4096, np, total_pages))
+                total_pages += np
+                if total_pages >= 20000:
+                    break
 
-    ru = resource.getrusage(resource.RUSAGE_SELF)
-    return {
-        "pid": pid,
-        "frames": frames,
-        "tracked_pages": total_pages,
-        "events": len(events),
-        "avg_scan_ms": round(sum(scan_ms) / max(1, len(scan_ms)), 2),
-        "max_scan_ms": round(max(scan_ms, default=0.0), 2),
-        "max_rss_mib": round(ru.ru_maxrss / 1024.0, 1),
-    }, events
+        with open(pm_path, "rb", buffering=0) as pmf:
+            while True:
+                t_now = time.monotonic() - t_start
+                if t_now >= duration_s:
+                    break
+                ts0 = time.perf_counter()
+                dirty: List[int] = []
+                try:
+                    for pfn_off, np, base in ranges:
+                        pmf.seek(pfn_off * 8)
+                        buf = pmf.read(np * 8)
+                        for k in range(len(buf) // 8):
+                            (entry,) = struct.unpack_from("<Q", buf, k * 8)
+                            if (entry & (1 << 55)) and (entry & (1 << 63)):
+                                dirty.append(base + k)
+                    with open(clear_path, "w") as cf:
+                        cf.write("4\n")
+                except (ProcessLookupError, FileNotFoundError, OSError):
+                    break
+                scan_ms.append((time.perf_counter() - ts0) * 1000.0)
+                evs = tr.observe(t_now, dirty, max(1, total_pages))
+                if not quiet:
+                    for e in evs:
+                        print(json.dumps(asdict(e)), flush=True)
+                events.extend(evs)
+                frames += 1
+                time.sleep(max(0.0, interval - (time.monotonic() - t_start - t_now)))
+
+        ru = resource.getrusage(resource.RUSAGE_SELF)
+        return {
+            "pid": pid,
+            "frames": frames,
+            "tracked_pages": total_pages,
+            "events": len(events),
+            "suppressed_bursts": tr.suppressed_bursts,
+            "avg_scan_ms": round(sum(scan_ms) / max(1, len(scan_ms)), 2),
+            "max_scan_ms": round(max(scan_ms, default=0.0), 2),
+            "max_rss_mib": round(ru.ru_maxrss / 1024.0, 1),
+        }, events
+    finally:
+        fcntl.flock(lock_f.fileno(), fcntl.LOCK_UN)
+        lock_f.close()
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Afferent v0.2 — temporal expectation & missing-beat sensor.")
+    ap = argparse.ArgumentParser(description="Afferent v0.3 — zero-LLM perceptual event transducer.")
     ap.add_argument("tape", nargs="?", help="Path to Kilburn .kbtape file")
     ap.add_argument("--live-pid", type=int, help="Observe a live PID headlessly via /proc/<pid>/pagemap")
-    ap.add_argument("--duration", type=float, default=8.0, help="Live observation duration in seconds")
+    ap.add_argument("--duration", type=float, default=8.0)
+    ap.add_argument("--hz", type=float, default=15.0)
     ap.add_argument("--spatial-mode", choices=["adaptive", "fixed_floor", "raw"], default="adaptive")
     ap.add_argument("--summary", action="store_true")
     args = ap.parse_args()
 
     if args.live_pid:
-        stats, _ = live_observe(args.live_pid, args.duration, spatial_mode=args.spatial_mode)
+        stats, _ = live_observe(args.live_pid, args.duration, hz=args.hz,
+                                spatial_mode=args.spatial_mode, quiet=args.summary)
         if args.summary:
             print(json.dumps(stats, indent=2))
         return

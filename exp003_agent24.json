@@ -1,0 +1,17 @@
+{
+  "A_telemetry": {
+    "correct": 12,
+    "total": 24,
+    "chars": 1427
+  },
+  "B_raw_features": {
+    "correct": 24,
+    "total": 24,
+    "chars": 7480
+  },
+  "C_afferent": {
+    "correct": 24,
+    "total": 24,
+    "chars": 11887
+  }
+}
