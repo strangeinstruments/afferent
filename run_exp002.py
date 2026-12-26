@@ -142,7 +142,7 @@ def eval_suite():
 
 def eval_spatial_ablation():
     print("\n=== 2. SPATIAL RELIABILITY ABLATION (6-pg tail noise vs 6-pg genuine shift) ===")
-    KILBURN = "/home/brack/.gemini/antigravity/scratch/kilburn"
+    KILBURN = os.environ.get("KILBURN_DIR", "../kilburn")
     llm_path = f"{KILBURN}/docs/release/llm_smollm2.kbtape"
     # Genuine persistent 6-pg shift
     fr6 = [(fi * DT, list(range(100, 106)) if fi < 40 else list(range(1800, 1806))) for fi in range(80)]
@@ -160,7 +160,7 @@ def eval_spatial_ablation():
 
 def eval_real_tapes():
     print("\n=== 3. REAL KILBURN TAPES (v0.2 Second-Order Habituation) ===")
-    KILBURN = "/home/brack/.gemini/antigravity/scratch/kilburn"
+    KILBURN = os.environ.get("KILBURN_DIR", "../kilburn")
     for label, p in [
         ("Controlled (4-phase)", f"{KILBURN}/docs/reality/workloads/controlled.kbtape"),
         ("Editor (nvim)", f"{KILBURN}/docs/reality/workloads/editor.kbtape"),

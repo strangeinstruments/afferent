@@ -37,7 +37,11 @@ Configuration and corpus were frozen before running `eval_long_duration.py` (`ex
 - **Episodes:** 12 × 180 s (~2,727 sweeps/ep at 15 Hz) across 6 classes (`silent_failure`, `period_doubling`, `spatial_shift_const`, `gradual_bg_drift`, `temp_interruption`, `steady_irregular_noise`).
 - **Peak RSS (eval harness):** `407.0 MiB` (includes in-memory synthetic 180 s episode frames; standalone transducer holds only bounded ring buffers).
 
-| Condition | Accuracy | False Alarms | Missed | Avg Latency | Total Est. Tokens | Avg Tokens / Ep | Invocations | Evidence Fetches | Avg CPU / Ep |
+> **Methodology clarification (important):**
+> - The `Invocations` column counts **simulated deterministic decision opportunities** (polling windows for Conditions A/B; actionable event emissions for Conditions C/D) — **not** actual LLM inference calls.
+> - The `Total Est. Tokens` and `Avg Tokens / Ep` columns are **character-length proxies** (`ceil(len(text) / 4.0)`) — **not** measured tokenizer or inference-engine consumption.
+
+| Condition | Accuracy | False Alarms | Missed | Avg Latency | Est. Tokens (len/4) | Avg Est. Tokens / Ep | Sim. Invocations | Evidence Fetches | Avg CPU / Ep |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | **A.** Conventional telemetry (30 s buckets) | **50.0%** (6/12) | 0 | 6 | 38.69 s | **966** | 80.5 | 72 | 0 | 0.74 ms |
 | **B.** Raw features (1 Hz, 30 s batched) | **50.0%** (6/12) | 0 | 6 | 9.63 s | **12,464** | 1,038.7 | 72 | 0 | 1.57 ms |

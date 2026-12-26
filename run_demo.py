@@ -6,7 +6,7 @@ import os
 from dataclasses import asdict
 from afferent import process_tape, load_kbtape
 
-KILBURN = "/home/brack/.gemini/antigravity/scratch/kilburn"
+KILBURN = os.environ.get("KILBURN_DIR", "../kilburn")
 WORKLOADS = [
     ("Constant/Repetitive", f"{KILBURN}/docs/reality/cf_tapes/constant.kbtape"),
     ("Controlled (4-phase)", f"{KILBURN}/docs/reality/workloads/controlled.kbtape"),
