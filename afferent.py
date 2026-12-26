@@ -1,24 +1,27 @@
 #!/usr/bin/env python3
-"""Afferent v0.3 — The Living Environment (Strange Instruments Exp. 003).
+"""Afferent v0.4 — Less Is More (Strange Instruments Exp. 004 / v0.1.0-alpha.1).
 
 Minimal, zero-dependency, non-neural perceptual transducer for Linux 4 KiB
 page-write observations (Kilburn .kbtape recordings or live /proc/<pid>).
 
 FROZEN PARAMETERS (do not tune against the independent test corpus):
-  - BG_WINDOW               = 45 sweeps (~3 s at 15 Hz)
-  - BG_MAD_MULT             = 3.5 (floor delta = 6 pages, floor abs = 4 pages)
-  - LONG_WINDOW             = 180 sweeps (gradual background drift check)
-  - LOCK_MIN_INTERVALS      = 5   (6 bursts)
-  - LOCK_MAX_CV             = 0.18
-  - MISS_SIGMA_MULT         = 2.6 (floor grace = 0.18 s)
-  - BREAK_SIGMA_MULT        = 3.0 (floor grace = 0.16 s)
-  - PERM_CESSATION_MISSES   = 3
-  - SPATIAL_TURNOVER_THR    = 0.78
-  - ADAPTIVE_PERSIST_FRAMES = 2
+  - BG_WINDOW                 = 45 sweeps (~3 s at 15 Hz)
+  - BG_MAD_MULT               = 3.5 (floor delta = 6 pages, floor abs = 4 pages)
+  - LONG_WINDOW               = 180 sweeps (gradual background drift check)
+  - LOCK_MIN_INTERVALS        = 5   (provisional candidate)
+  - LOCK_CONFIRM_BEATS        = 3   (consecutive matching beats to establish)
+  - LOCK_MAX_CV               = 0.16
+  - MISS_SIGMA_MULT           = 2.6 (floor grace = 0.18 s)
+  - BREAK_SIGMA_MULT          = 3.0 (floor grace = 0.16 s)
+  - PERM_CESSATION_MISSES     = 3
+  - SPATIAL_TURNOVER_THR      = 0.78 (decoupled from burst detection)
+  - ADAPTIVE_PERSIST_FRAMES   = 2
+  - EXAM_WINDOW_FRAMES        = 12
 """
 import argparse
 import collections
 import fcntl
+import hashlib
 import json
 import math
 import os
@@ -30,6 +33,8 @@ import time
 from dataclasses import dataclass, asdict
 from typing import Dict, List, Optional, Tuple
 
+VERSION = "0.1.0-alpha.1"
+
 FROZEN = {
     "bg_window": 45,
     "bg_mad_mult": 3.5,
@@ -40,20 +45,30 @@ FROZEN = {
     "drift_ratio_thr": 1.65,
     "cessation_idle_frames": 3,
     "lock_min_intervals": 5,
-    "lock_max_cv": 0.18,
+    "lock_confirm_beats": 3,
+    "lock_max_cv": 0.16,
+    "lock_confirm_tol_frac": 0.22,
+    "lock_confirm_tol_floor_s": 0.10,
     "miss_sigma_mult": 2.6,
     "miss_grace_floor_s": 0.18,
     "break_sigma_mult": 3.0,
     "break_grace_floor_s": 0.16,
     "perm_cessation_misses": 3,
     "spatial_turnover_thr": 0.78,
+    "spatial_min_pages": 4,
     "spatial_cooldown_frames": 8,
     "rhythm_cooldown_frames": 8,
     "novelty_cooldown_frames": 10,
     "cusum_threshold": 3.2,
     "fixed_floor_pages": 16,
     "adaptive_persist_frames": 2,
+    "exam_window_frames": 12,
 }
+
+
+def frozen_config_hash() -> str:
+    payload = json.dumps(FROZEN, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(payload).hexdigest()[:16]
 
 
 # ---------------------------------------------------------------------------
@@ -171,14 +186,73 @@ class SensoryEvent:
     evidence: dict
     baseline: dict
     note: str
+    ev_id: str = ""
+    source: str = ""
+
+    def to_signal(self) -> dict:
+        """Level 1 — compact perceptual signal (no verbose prose)."""
+        conf = round(max(0.0, min(1.0, 1.0 - max(self.measurement_uncertainty, self.interpretation_uncertainty))), 2)
+        return {
+            "id": self.ev_id or f"ev-{self.seq:04d}",
+            "src": self.source,
+            "t": self.t_sec,
+            "k": self.kind,
+            "c": conf,
+            "s": self.salience,
+        }
+
+    def to_evidence(self) -> dict:
+        """Level 2 — structured supporting measurements retrieved on demand."""
+        return {
+            "id": self.ev_id or f"ev-{self.seq:04d}",
+            "src": self.source,
+            "t": self.t_sec,
+            "frame": self.frame,
+            "k": self.kind,
+            "m_unc": self.measurement_uncertainty,
+            "i_unc": self.interpretation_uncertainty,
+            "evidence": self.evidence,
+            "baseline": self.baseline,
+        }
+
+
+class EvidenceStore:
+    """Bounded on-demand store for progressive disclosure (Evidence & Examination)."""
+
+    def __init__(self, max_events: int = 512):
+        self._max_events = max_events
+        self._order: collections.deque = collections.deque()
+        self._evidence: Dict[str, dict] = {}
+        self._windows: Dict[str, List[dict]] = {}
+
+    def record(self, ev: SensoryEvent, window: List[dict]):
+        eid = ev.ev_id or f"ev-{ev.seq:04d}"
+        if len(self._order) >= self._max_events:
+            old = self._order.popleft()
+            self._evidence.pop(old, None)
+            self._windows.pop(old, None)
+        self._order.append(eid)
+        self._evidence[eid] = ev.to_evidence()
+        self._windows[eid] = list(window)
+
+    def get_evidence(self, ev_id: str) -> Optional[dict]:
+        return self._evidence.get(ev_id)
+
+    def get_window(self, ev_id: str) -> Optional[List[dict]]:
+        """Level 3 — underlying observation window around an event."""
+        return self._windows.get(ev_id)
 
 
 class AfferentTransducer:
-    """Online, zero-LLM sensory adaptation with robust MAD background & competing expectations."""
+    """Online, zero-LLM sensory adaptation with decoupled spatial sensing,
+    provisional->established periodic locking, and progressive disclosure."""
 
-    def __init__(self, target: str, spatial_mode: str = "adaptive"):
+    def __init__(self, target: str, spatial_mode: str = "adaptive",
+                 store: Optional[EvidenceStore] = None):
         self.target = target
         self.spatial_mode = spatial_mode
+        self.store = store if store is not None else EvidenceStore()
+        self.exam_ring: collections.deque = collections.deque(maxlen=FROZEN["exam_window_frames"])
 
         # Adaptive robust background estimator (median + k*MAD)
         self.bg_window: collections.deque = collections.deque(maxlen=FROZEN["bg_window"])
@@ -209,10 +283,22 @@ class AfferentTransducer:
         self.ewma_centroid = 0.0
         self.cusum_pos = 0.0
 
-        # Second-order temporal expectation + competing hypotheses
+        # Decoupled spatial turnover tracker (works even at constant background rate!)
+        self.sp_n_obs = 0
+        self.sp_ewma_turnover = 0.0
+        self.sp_ewma_centroid = 0.0
+        self.sp_ewma_log_rate = 0.0
+
+        # Second-order temporal expectation: provisional -> established lock
         self.last_onset_t: Optional[float] = None
         self.iois: collections.deque = collections.deque(maxlen=8)
         self.periodic_locked = False
+        self.lock_stage = "unlocked"  # "unlocked" | "provisional" | "established"
+        self.provisional_period = 0.0
+        self.provisional_std = 0.0
+        self.provisional_cv = 1.0
+        self.provisional_confirm_count = 0
+        self.provisional_rejects = 0
         self.expected_period = 0.0
         self.period_std = 0.0
         self.period_cv = 1.0
@@ -248,7 +334,7 @@ class AfferentTransducer:
         if self.periodic_locked:
             base["expected_period_s"] = round(self.expected_period, 3)
             base["period_std_s"] = round(self.period_std, 3)
-        return SensoryEvent(
+        ev = SensoryEvent(
             seq=self.seq,
             t_sec=round(t_sec, 3),
             frame=self.frame_idx,
@@ -259,7 +345,11 @@ class AfferentTransducer:
             evidence={k: (round(v, 3) if isinstance(v, float) else v) for k, v in evidence.items()},
             baseline=base,
             note=note,
+            ev_id=f"ev-{self.seq:04d}",
+            source=self.target,
         )
+        self.store.record(ev, list(self.exam_ring))
+        return ev
 
     def _update_background(self, dirty_pages: int, t_sec: float, events: List[SensoryEvent]):
         """Robust median + k*MAD background estimation that refuses to swallow genuine bursts
@@ -346,6 +436,8 @@ class AfferentTransducer:
         if self.permanently_ceased:
             self.permanently_ceased = False
             self.periodic_locked = False
+            self.lock_stage = "unlocked"
+            self.provisional_confirm_count = 0
             self.pending_ambig = False
             self.iois.clear()
             self.iois.append(ioi)
@@ -357,22 +449,48 @@ class AfferentTransducer:
             return
 
         if not self.periodic_locked:
+            if self.lock_stage == "provisional":
+                tol = max(FROZEN["lock_confirm_tol_floor_s"],
+                          FROZEN["lock_confirm_tol_frac"] * self.provisional_period)
+                if abs(ioi - self.provisional_period) <= tol:
+                    self.iois.append(ioi)
+                    self.provisional_confirm_count += 1
+                    mean, std, cv = self._ioi_stats(list(self.iois))
+                    self.provisional_period = mean
+                    self.provisional_std = max(0.015, std)
+                    self.provisional_cv = cv
+                    if self.provisional_confirm_count >= FROZEN["lock_confirm_beats"]:
+                        self.periodic_locked = True
+                        self.lock_stage = "established"
+                        self.expected_period = mean
+                        self.period_std = max(0.015, std)
+                        self.period_cv = cv
+                        self.missed_this_gap = 0
+                        self.pending_ambig = False
+                        self.next_expected_t = t_sec + mean
+                        events.append(self._emit(
+                            t_sec, "PERIODIC_LOCK", min(1.0, 1.0 - cv), feat["dirty_pages"],
+                            {"expected_period_s": mean, "timing_std_s": std, "cv": cv,
+                             "intervals": len(self.iois), "confirmed_beats": self.provisional_confirm_count},
+                            "Recurring burst rhythm established after provisional confirmation."
+                        ))
+                else:
+                    # Reject accidental low-CV window silently — no false lock!
+                    self.lock_stage = "unlocked"
+                    self.provisional_confirm_count = 0
+                    self.provisional_rejects += 1
+                    self.iois.append(ioi)
+                return
+
             self.iois.append(ioi)
             if len(self.iois) >= FROZEN["lock_min_intervals"]:
                 mean, std, cv = self._ioi_stats(list(self.iois))
                 if cv <= FROZEN["lock_max_cv"]:
-                    self.periodic_locked = True
-                    self.expected_period = mean
-                    self.period_std = max(0.015, std)
-                    self.period_cv = cv
-                    self.missed_this_gap = 0
-                    self.pending_ambig = False
-                    self.next_expected_t = t_sec + mean
-                    events.append(self._emit(
-                        t_sec, "PERIODIC_LOCK", min(1.0, 1.0 - cv), feat["dirty_pages"],
-                        {"expected_period_s": mean, "timing_std_s": std, "cv": cv, "intervals": len(self.iois)},
-                        "Recurring burst rhythm established; matching bursts will recede."
-                    ))
+                    self.lock_stage = "provisional"
+                    self.provisional_period = mean
+                    self.provisional_std = max(0.015, std)
+                    self.provisional_cv = cv
+                    self.provisional_confirm_count = 0
             return
 
         grace = max(FROZEN["break_grace_floor_s"], FROZEN["break_sigma_mult"] * self.period_std)
@@ -455,6 +573,86 @@ class AfferentTransducer:
             interp_extra=0.35
         ))
 
+    def _check_spatial_turnover(self, t_sec: float, feat: dict, minflt_per_s: float,
+                                events: List[SensoryEvent]) -> bool:
+        """Decoupled spatial turnover detection — runs regardless of burst_thr so
+        constant-rate working-set shifts remain perceptible."""
+        nd = feat["dirty_pages"]
+        if nd < FROZEN["spatial_min_pages"]:
+            self.pending_spatial_frames = 0
+            self.pending_spatial_centroid = None
+            return False
+
+        # Pending small-scale spatial shift confirmation
+        if self.pending_spatial_frames > 0 and self.pending_spatial_centroid is not None:
+            if abs(feat["centroid"] - self.sp_ewma_centroid) >= 0.08:
+                self.pending_spatial_frames += 1
+                if self.pending_spatial_frames >= FROZEN["adaptive_persist_frames"]:
+                    sal = min(1.0, 0.85 * math.log1p(nd) / math.log1p(16.0))
+                    self.pending_spatial_frames = 0
+                    self.pending_spatial_centroid = None
+                    self.last_event_frame["SPATIAL_SHIFT"] = self.frame_idx
+                    events.append(self._emit(
+                        t_sec, "SPATIAL_SHIFT", sal, nd,
+                        {"dirty_pages": nd, "rate_pg_s": feat["rate_pg_s"],
+                         "centroid": feat["centroid"], "prev_centroid": round(self.sp_ewma_centroid, 3),
+                         "spatial_mode": self.spatial_mode, "confirmed_sweeps": 2},
+                        "Small persistent working-set displacement confirmed across 2 sweeps.",
+                        interp_extra=0.14
+                    ))
+                    self.sp_ewma_centroid = 0.7 * self.sp_ewma_centroid + 0.3 * feat["centroid"]
+                    self.sp_ewma_turnover = 0.7 * self.sp_ewma_turnover + 0.3 * feat["turnover"]
+                    return True
+            else:
+                self.pending_spatial_frames = 0
+                self.pending_spatial_centroid = None
+
+        emitted = False
+        if self.sp_n_obs >= 3:
+            rate_stable = abs(feat["log_rate"] - self.sp_ewma_log_rate) < 0.70
+            if (feat["turnover"] >= FROZEN["spatial_turnover_thr"]
+                    and self.sp_ewma_turnover <= 0.45
+                    and rate_stable
+                    and (self.frame_idx - self.last_event_frame["SPATIAL_SHIFT"] >= FROZEN["spatial_cooldown_frames"])):
+                fire_spatial = False
+                sal = min(1.0, feat["turnover"] * 0.9)
+                if self.spatial_mode == "raw":
+                    fire_spatial = True
+                elif self.spatial_mode == "fixed_floor":
+                    fire_spatial = (nd >= FROZEN["fixed_floor_pages"])
+                else:
+                    if nd >= FROZEN["fixed_floor_pages"]:
+                        fire_spatial = True
+                    else:
+                        self.pending_spatial_frames = 1
+                        self.pending_spatial_centroid = feat["centroid"]
+                if fire_spatial:
+                    self.habituated = False
+                    self.habituation_gain = 1.0
+                    self.stable_streak = 0
+                    self.last_event_frame["SPATIAL_SHIFT"] = self.frame_idx
+                    events.append(self._emit(
+                        t_sec, "SPATIAL_SHIFT", sal, nd,
+                        {"dirty_pages": nd, "rate_pg_s": feat["rate_pg_s"],
+                         "turnover": feat["turnover"], "centroid": feat["centroid"],
+                         "spatial_mode": self.spatial_mode, "minflt_per_s": round(minflt_per_s, 1)},
+                        "Working set shifted while write rate stayed comparable."
+                    ))
+                    emitted = True
+
+        # Update decoupled spatial baseline (slower during pending/emitted shifts)
+        a = 0.25 if self.sp_n_obs < 3 else 0.14
+        if self.sp_n_obs == 0:
+            self.sp_ewma_turnover = feat["turnover"]
+            self.sp_ewma_centroid = feat["centroid"]
+            self.sp_ewma_log_rate = feat["log_rate"]
+        elif not emitted and self.pending_spatial_frames == 0:
+            self.sp_ewma_turnover = (1.0 - a) * self.sp_ewma_turnover + a * feat["turnover"]
+            self.sp_ewma_centroid = (1.0 - a) * self.sp_ewma_centroid + a * feat["centroid"]
+            self.sp_ewma_log_rate = (1.0 - a) * self.sp_ewma_log_rate + a * feat["log_rate"]
+        self.sp_n_obs += 1
+        return emitted
+
     def observe(self, t_sec: float, dirty: List[int], n_addr: int,
                 minflt_per_s: float = 0.0) -> List[SensoryEvent]:
         dt = 0.066 if self.prev_t is None else max(1e-3, t_sec - self.prev_t)
@@ -462,6 +660,17 @@ class AfferentTransducer:
         events: List[SensoryEvent] = []
 
         feat = extract_features(dirty, self.prev_dirty_set, n_addr, dt)
+        self.exam_ring.append({
+            "t": round(t_sec, 3),
+            "f": self.frame_idx,
+            "nd": feat["dirty_pages"],
+            "rate": feat["rate_pg_s"],
+            "seq": round(feat["seq_frac"], 3),
+            "ent": round(feat["entropy_norm"], 3),
+            "to": round(feat["turnover"], 3),
+            "ctr": round(feat["centroid"], 3),
+            "pages": sorted(set(dirty))[:24],
+        })
         self._update_background(feat["dirty_pages"], t_sec, events)
 
         # Burst detection uses adaptive median + k*MAD threshold (ignores steady interpreter noise!).
@@ -513,12 +722,12 @@ class AfferentTransducer:
                         "Activity burst emerged above adaptive background."
                     ))
                 self._update_baseline(feat, rate_mul=2.0)
+                self._check_spatial_turnover(t_sec, feat, minflt_per_s, events)
                 self.prev_dirty_set = set(dirty)
                 self.frame_idx += 1
                 return events
         else:
             self.idle_streak += 1
-            self.pending_spatial_frames = 0
             if self.active and self.idle_streak >= FROZEN["cessation_idle_frames"]:
                 self.active = False
                 self.habituated = False
@@ -531,37 +740,17 @@ class AfferentTransducer:
                         {"idle_frames": self.idle_streak, "prev_log_rate": self.ewma["log_rate"]},
                         "Activity burst returned to adaptive background across 3 sweeps."
                     ))
+            # Decoupled spatial check runs even when activity rate is flat background!
+            self._check_spatial_turnover(t_sec, feat, minflt_per_s, events)
             self.prev_dirty_set = set(dirty)
             self.frame_idx += 1
             return events
 
-        # --- Pending small-scale spatial shift confirmation ---
-        if self.pending_spatial_frames > 0 and self.pending_spatial_centroid is not None:
-            if abs(feat["centroid"] - self.ewma_centroid) >= 0.08 and feat["dirty_pages"] >= 4:
-                self.pending_spatial_frames += 1
-                if self.pending_spatial_frames >= FROZEN["adaptive_persist_frames"]:
-                    sal = min(1.0, 0.85 * math.log1p(feat["dirty_pages"]) / math.log1p(16.0))
-                    self.pending_spatial_frames = 0
-                    self.pending_spatial_centroid = None
-                    self.last_event_frame["SPATIAL_SHIFT"] = self.frame_idx
-                    events.append(self._emit(
-                        t_sec, "SPATIAL_SHIFT", sal, feat["dirty_pages"],
-                        {"dirty_pages": feat["dirty_pages"], "rate_pg_s": feat["rate_pg_s"],
-                         "centroid": feat["centroid"], "prev_centroid": round(self.ewma_centroid, 3),
-                         "spatial_mode": self.spatial_mode, "confirmed_sweeps": 2},
-                        "Small persistent working-set displacement confirmed across 2 sweeps.",
-                        interp_extra=0.14
-                    ))
-                    self._update_baseline(feat, rate_mul=1.5)
-                    self.prev_dirty_set = set(dirty)
-                    self.frame_idx += 1
-                    return events
-            else:
-                self.pending_spatial_frames = 0
-                self.pending_spatial_centroid = None
+        # --- Decoupled spatial check during sustained bursts ---
+        spatial_fired = self._check_spatial_turnover(t_sec, feat, minflt_per_s, events)
 
         # --- 2. Prediction-error residuals while continuously active ---
-        if self.n_active_obs >= 3:
+        if not spatial_fired and self.n_active_obs >= 3:
             z_rate = abs(self._z("log_rate", feat["log_rate"], 0.35))
             z_seq = abs(self._z("seq_frac", feat["seq_frac"], 0.12))
             z_ent = abs(self._z("entropy_norm", feat["entropy_norm"], 0.10))
@@ -586,34 +775,6 @@ class AfferentTransducer:
                     "Access geometry changed (sequentiality/spread) relative to adapted baseline."
                 ))
                 self._update_baseline(feat, rate_mul=1.8)
-            elif feat["turnover"] >= FROZEN["spatial_turnover_thr"] and \
-                 self.ewma["turnover"] <= 0.45 and z_rate < 1.8 and \
-                 (self.frame_idx - self.last_event_frame["SPATIAL_SHIFT"] >= FROZEN["spatial_cooldown_frames"]):
-                fire_spatial = False
-                sal = min(1.0, feat["turnover"] * 0.9)
-                if self.spatial_mode == "raw":
-                    fire_spatial = True
-                elif self.spatial_mode == "fixed_floor":
-                    fire_spatial = (feat["dirty_pages"] >= FROZEN["fixed_floor_pages"])
-                else:
-                    if feat["dirty_pages"] >= FROZEN["fixed_floor_pages"]:
-                        fire_spatial = True
-                    else:
-                        self.pending_spatial_frames = 1
-                        self.pending_spatial_centroid = feat["centroid"]
-                if fire_spatial:
-                    self.habituated = False
-                    self.habituation_gain = 1.0
-                    self.stable_streak = 0
-                    self.last_event_frame["SPATIAL_SHIFT"] = self.frame_idx
-                    events.append(self._emit(
-                        t_sec, "SPATIAL_SHIFT", sal, feat["dirty_pages"],
-                        {"dirty_pages": feat["dirty_pages"], "rate_pg_s": feat["rate_pg_s"],
-                         "turnover": feat["turnover"], "centroid": feat["centroid"],
-                         "spatial_mode": self.spatial_mode, "minflt_per_s": round(minflt_per_s, 1)},
-                        "Working set shifted while write rate stayed comparable."
-                    ))
-                    self._update_baseline(feat, rate_mul=1.5)
             elif self.cusum_pos >= FROZEN["cusum_threshold"] and \
                  (self.frame_idx - self.last_event_frame["NOVELTY"] >= FROZEN["novelty_cooldown_frames"]):
                 sal = min(1.0, self.cusum_pos / 6.0)
@@ -644,7 +805,7 @@ class AfferentTransducer:
                 else:
                     self.stable_streak = max(0, self.stable_streak - 2)
                 self._update_baseline(feat, rate_mul=1.0)
-        else:
+        elif not spatial_fired:
             self._update_baseline(feat, rate_mul=1.8)
 
         self.prev_dirty_set = set(dirty)
@@ -652,9 +813,10 @@ class AfferentTransducer:
         return events
 
 
-def process_tape(path: str, spatial_mode: str = "adaptive") -> Tuple[dict, List[SensoryEvent]]:
+def process_tape(path: str, spatial_mode: str = "adaptive",
+                 store: Optional[EvidenceStore] = None) -> Tuple[dict, List[SensoryEvent]]:
     target, pid, regions, addrs, frames = load_kbtape(path)
-    tr = AfferentTransducer(target, spatial_mode=spatial_mode)
+    tr = AfferentTransducer(target, spatial_mode=spatial_mode, store=store)
     t0 = time.perf_counter()
     all_events: List[SensoryEvent] = []
     for t_sec, mf, _ms, dirty in frames:
@@ -677,7 +839,8 @@ def process_tape(path: str, spatial_mode: str = "adaptive") -> Tuple[dict, List[
 
 
 def live_observe(pid: int, duration_s: float = 8.0, hz: float = 15.0,
-                 spatial_mode: str = "adaptive", quiet: bool = False) -> Tuple[dict, List[SensoryEvent]]:
+                 spatial_mode: str = "adaptive", quiet: bool = False,
+                 fmt: str = "signal") -> Tuple[dict, List[SensoryEvent]]:
     """Headless soft-dirty live observation with advisory clear_refs lockfile."""
     lock_path = f"/tmp/afferent-clear_refs-{pid}.lock"
     lock_f = open(lock_path, "w")
@@ -740,7 +903,8 @@ def live_observe(pid: int, duration_s: float = 8.0, hz: float = 15.0,
                 evs = tr.observe(t_now, dirty, max(1, total_pages))
                 if not quiet:
                     for e in evs:
-                        print(json.dumps(asdict(e)), flush=True)
+                        payload = e.to_signal() if fmt == "signal" else asdict(e)
+                        print(json.dumps(payload), flush=True)
                 events.extend(evs)
                 frames += 1
                 time.sleep(max(0.0, interval - (time.monotonic() - t_start - t_now)))
@@ -762,30 +926,58 @@ def live_observe(pid: int, duration_s: float = 8.0, hz: float = 15.0,
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Afferent v0.3 — zero-LLM perceptual event transducer.")
+    ap = argparse.ArgumentParser(description=f"Afferent {VERSION} — zero-LLM perceptual event transducer.")
     ap.add_argument("tape", nargs="?", help="Path to Kilburn .kbtape file")
     ap.add_argument("--live-pid", type=int, help="Observe a live PID headlessly via /proc/<pid>/pagemap")
     ap.add_argument("--duration", type=float, default=8.0)
     ap.add_argument("--hz", type=float, default=15.0)
     ap.add_argument("--spatial-mode", choices=["adaptive", "fixed_floor", "raw"], default="adaptive")
+    ap.add_argument("--format", dest="fmt", choices=["signal", "full"], default="signal",
+                    help="Default 'signal' emits compact Level-1 JSONL; 'full' emits debug events.")
+    ap.add_argument("--evidence", metavar="EV_ID",
+                    help="Retrieve Level-2 evidence for an event ID from the given .kbtape.")
+    ap.add_argument("--examine", metavar="EV_ID",
+                    help="Retrieve Level-3 observation window for an event ID from the given .kbtape.")
+    ap.add_argument("--config-hash", action="store_true", help="Print frozen config SHA-256 prefix and exit.")
     ap.add_argument("--summary", action="store_true")
     args = ap.parse_args()
 
+    if args.config_hash:
+        print(json.dumps({"version": VERSION, "config_hash": frozen_config_hash(), "frozen": FROZEN}, indent=2))
+        return
+
     if args.live_pid:
         stats, _ = live_observe(args.live_pid, args.duration, hz=args.hz,
-                                spatial_mode=args.spatial_mode, quiet=args.summary)
+                                spatial_mode=args.spatial_mode, quiet=args.summary,
+                                fmt=args.fmt)
         if args.summary:
             print(json.dumps(stats, indent=2))
         return
 
     if not args.tape:
         ap.error("Provide a .kbtape path or --live-pid <PID>")
-    summary, events = process_tape(args.tape, spatial_mode=args.spatial_mode)
+    store = EvidenceStore()
+    summary, events = process_tape(args.tape, spatial_mode=args.spatial_mode, store=store)
+    if args.evidence:
+        ev = store.get_evidence(args.evidence)
+        if ev is None:
+            sys.exit(f"Evidence ID not found: {args.evidence}")
+        print(json.dumps(ev, indent=2))
+        return
+    if args.examine:
+        win = store.get_window(args.examine)
+        if win is None:
+            sys.exit(f"Examination window not found: {args.examine}")
+        print(json.dumps({"id": args.examine, "window": win}, indent=2))
+        return
     if args.summary:
+        summary["version"] = VERSION
+        summary["config_hash"] = frozen_config_hash()
         print(json.dumps(summary, indent=2))
     else:
         for e in events:
-            print(json.dumps(asdict(e)))
+            payload = e.to_signal() if args.fmt == "signal" else asdict(e)
+            print(json.dumps(payload))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,255 @@
+{
+  "version": "0.1.0-alpha.1",
+  "config_hash": "6a7a5f434aeda3a4",
+  "corpus_seed": 202604,
+  "corpus_hash": "21bca59f2e26030e",
+  "episodes": 12,
+  "duration_per_ep_s": 180.0,
+  "peak_rss_mib": 407.0,
+  "results": {
+    "A_telemetry": {
+      "accuracy": 0.5,
+      "correct": 6,
+      "total": 12,
+      "false_alarms": 0,
+      "missed": 6,
+      "avg_latency_s": 38.69,
+      "total_chars": 3836,
+      "total_est_tokens": 966,
+      "avg_est_tokens_per_ep": 80.5,
+      "invocations": 72,
+      "evidence_fetches": 0,
+      "avg_cpu_ms_per_ep": 0.74
+    },
+    "B_raw_batched": {
+      "accuracy": 0.5,
+      "correct": 6,
+      "total": 12,
+      "false_alarms": 0,
+      "missed": 6,
+      "avg_latency_s": 9.63,
+      "total_chars": 49839,
+      "total_est_tokens": 12464,
+      "avg_est_tokens_per_ep": 1038.7,
+      "invocations": 72,
+      "evidence_fetches": 0,
+      "avg_cpu_ms_per_ep": 1.57
+    },
+    "C_afferent_full": {
+      "accuracy": 0.917,
+      "correct": 11,
+      "total": 12,
+      "false_alarms": 1,
+      "missed": 0,
+      "avg_latency_s": 5.51,
+      "total_chars": 233198,
+      "total_est_tokens": 58304,
+      "avg_est_tokens_per_ep": 4858.7,
+      "invocations": 161,
+      "evidence_fetches": 0,
+      "avg_cpu_ms_per_ep": 55.79
+    },
+    "D_afferent_signal": {
+      "accuracy": 0.917,
+      "correct": 11,
+      "total": 12,
+      "false_alarms": 1,
+      "missed": 0,
+      "avg_latency_s": 5.51,
+      "total_chars": 58758,
+      "total_est_tokens": 14695,
+      "avg_est_tokens_per_ep": 1224.6,
+      "invocations": 161,
+      "evidence_fetches": 96,
+      "avg_cpu_ms_per_ep": 55.79
+    }
+  },
+  "failures": [
+    {
+      "cond": "B_raw_batched",
+      "ep": 0,
+      "truth": "silent_failure",
+      "pred": "steady_irregular_noise",
+      "events": [
+        "ONSET",
+        "CESSATION",
+        "PERIODIC_LOCK",
+        "ONSET",
+        "MISSING_BEAT",
+        "PERMANENT_CESSATION"
+      ]
+    },
+    {
+      "cond": "A_telemetry",
+      "ep": 1,
+      "truth": "period_doubling",
+      "pred": "steady_irregular_noise",
+      "events": [
+        "CESSATION",
+        "PERIODIC_LOCK",
+        "ONSET",
+        "MISSING_BEAT",
+        "AMBIGUOUS_GAP",
+        "RHYTHM_BREAK"
+      ]
+    },
+    {
+      "cond": "B_raw_batched",
+      "ep": 1,
+      "truth": "period_doubling",
+      "pred": "steady_irregular_noise",
+      "events": [
+        "CESSATION",
+        "PERIODIC_LOCK",
+        "ONSET",
+        "MISSING_BEAT",
+        "AMBIGUOUS_GAP",
+        "RHYTHM_BREAK"
+      ]
+    },
+    {
+      "cond": "A_telemetry",
+      "ep": 2,
+      "truth": "spatial_shift_const",
+      "pred": "steady_irregular_noise",
+      "events": [
+        "SPATIAL_SHIFT"
+      ]
+    },
+    {
+      "cond": "A_telemetry",
+      "ep": 4,
+      "truth": "temp_interruption",
+      "pred": "steady_irregular_noise",
+      "events": [
+        "CESSATION",
+        "PERIODIC_LOCK",
+        "ONSET",
+        "MISSING_BEAT",
+        "AMBIGUOUS_GAP",
+        "RECOVERY"
+      ]
+    },
+    {
+      "cond": "B_raw_batched",
+      "ep": 4,
+      "truth": "temp_interruption",
+      "pred": "steady_irregular_noise",
+      "events": [
+        "CESSATION",
+        "PERIODIC_LOCK",
+        "ONSET",
+        "MISSING_BEAT",
+        "AMBIGUOUS_GAP",
+        "RECOVERY"
+      ]
+    },
+    {
+      "cond": "C_afferent_full",
+      "ep": 5,
+      "truth": "steady_irregular_noise",
+      "pred": "period_doubling",
+      "events": [
+        "AMBIGUOUS_GAP",
+        "RHYTHM_BREAK",
+        "MISSING_BEAT",
+        "AMBIGUOUS_GAP",
+        "RECOVERY",
+        "MISSING_BEAT"
+      ]
+    },
+    {
+      "cond": "D_afferent_signal",
+      "ep": 5,
+      "truth": "steady_irregular_noise",
+      "pred": "period_doubling",
+      "events": [
+        "AMBIGUOUS_GAP",
+        "RHYTHM_BREAK",
+        "MISSING_BEAT",
+        "AMBIGUOUS_GAP",
+        "RECOVERY",
+        "MISSING_BEAT"
+      ]
+    },
+    {
+      "cond": "B_raw_batched",
+      "ep": 6,
+      "truth": "silent_failure",
+      "pred": "steady_irregular_noise",
+      "events": [
+        "ONSET",
+        "CESSATION",
+        "PERIODIC_LOCK",
+        "ONSET",
+        "MISSING_BEAT",
+        "PERMANENT_CESSATION"
+      ]
+    },
+    {
+      "cond": "A_telemetry",
+      "ep": 7,
+      "truth": "period_doubling",
+      "pred": "steady_irregular_noise",
+      "events": [
+        "CESSATION",
+        "PERIODIC_LOCK",
+        "ONSET",
+        "MISSING_BEAT",
+        "AMBIGUOUS_GAP",
+        "RHYTHM_BREAK"
+      ]
+    },
+    {
+      "cond": "B_raw_batched",
+      "ep": 7,
+      "truth": "period_doubling",
+      "pred": "steady_irregular_noise",
+      "events": [
+        "CESSATION",
+        "PERIODIC_LOCK",
+        "ONSET",
+        "MISSING_BEAT",
+        "AMBIGUOUS_GAP",
+        "RHYTHM_BREAK"
+      ]
+    },
+    {
+      "cond": "A_telemetry",
+      "ep": 8,
+      "truth": "spatial_shift_const",
+      "pred": "steady_irregular_noise",
+      "events": [
+        "SPATIAL_SHIFT"
+      ]
+    },
+    {
+      "cond": "A_telemetry",
+      "ep": 10,
+      "truth": "temp_interruption",
+      "pred": "steady_irregular_noise",
+      "events": [
+        "CESSATION",
+        "PERIODIC_LOCK",
+        "ONSET",
+        "MISSING_BEAT",
+        "AMBIGUOUS_GAP",
+        "RECOVERY"
+      ]
+    },
+    {
+      "cond": "B_raw_batched",
+      "ep": 10,
+      "truth": "temp_interruption",
+      "pred": "steady_irregular_noise",
+      "events": [
+        "CESSATION",
+        "PERIODIC_LOCK",
+        "ONSET",
+        "MISSING_BEAT",
+        "AMBIGUOUS_GAP",
+        "RECOVERY"
+      ]
+    }
+  ]
+}
