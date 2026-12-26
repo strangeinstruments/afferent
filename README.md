@@ -2,7 +2,7 @@
 
 *Towards artificial sensation.*
 
-**Strange Instruments — `v0.1.0-alpha.1`**
+**Strange Instruments — `v0.1.0-alpha.2`**
 
 An experimental sensory transducer for computational environments. Converts 4 KiB memory-write observations (Kilburn `.kbtape` recordings or live `/proc/<pid>/pagemap`) into sparse, adaptive, machine-readable signals with progressive disclosure (`signal` → `evidence` → `examination`).
 

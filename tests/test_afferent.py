@@ -124,6 +124,35 @@ class TestAfferent(unittest.TestCase):
         self.assertIn("pages", win[-1])
         self.assertEqual(len(frozen_config_hash()), 16)
 
+    def test_auto_delock_and_reacquisition(self):
+        """Regression test for Exp. 004 ep 5 accidental lock chatter:
+        after 2 RHYTHM_BREAK violations, Afferent must auto de-lock and later
+        reacquire a fresh periodic rhythm cleanly."""
+        tr = AfferentTransducer("delock_reacq")
+        dt = 0.066
+        # 1) Lock onto 0.50s rhythm (11 beats), 2) two regime shifts (1.0s then 0.45s -> 2 RHYTHM_BREAKs -> de-lock),
+        # 3) fresh stable 0.70s rhythm (12 beats -> reacquire PERIODIC_LOCK)
+        bt = (
+            [0.5 + i * 0.50 for i in range(11)]
+            + [6.5, 7.5]
+            + [8.1, 8.7]
+            + [10.0 + i * 0.75 for i in range(12)]
+        )
+        bi = 0
+        evs = []
+        for fi in range(int(24.5 / dt)):
+            t = fi * dt
+            dirty = []
+            while bi < len(bt) and bt[bi] < t - dt:
+                bi += 1
+            if bi < len(bt) and abs(bt[bi] - t) <= dt * 0.55:
+                dirty = list(range(100, 148))
+                bi += 1
+            evs.extend(tr.observe(t, dirty, 4096))
+        locks = [e for e in evs if e.kind == "PERIODIC_LOCK"]
+        self.assertGreaterEqual(tr.auto_delocks, 1, "Expected automatic de-lock after repeated rhythm breaks")
+        self.assertGreaterEqual(len(locks), 2, f"Expected rhythm reacquisition after de-lock, got {len(locks)} lock(s)")
+
 
 if __name__ == "__main__":
     unittest.main()

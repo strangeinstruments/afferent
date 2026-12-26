@@ -33,7 +33,7 @@ import time
 from dataclasses import dataclass, asdict
 from typing import Dict, List, Optional, Tuple
 
-VERSION = "0.1.0-alpha.1"
+VERSION = "0.1.0-alpha.2"
 
 FROZEN = {
     "bg_window": 45,
@@ -306,6 +306,8 @@ class AfferentTransducer:
         self.missed_this_gap = 0
         self.permanently_ceased = False
         self.suppressed_bursts = 0
+        self.lock_violations = 0
+        self.auto_delocks = 0
 
         # Explicit competing-hypothesis state when a gap or anomalous interval occurs
         self.pending_ambig = False
@@ -466,6 +468,7 @@ class AfferentTransducer:
                         self.period_std = max(0.015, std)
                         self.period_cv = cv
                         self.missed_this_gap = 0
+                        self.lock_violations = 0
                         self.pending_ambig = False
                         self.next_expected_t = t_sec + mean
                         events.append(self._emit(
@@ -526,14 +529,26 @@ class AfferentTransducer:
                      "ratio": ratio, "confirmed_intervals": 2},
                     f"Competing hypotheses resolved: sustained {subtype} confirmed across 2 beats."
                 ))
-                self.expected_period = new_p
-                self.period_std = max(0.02, abs(ioi - self.ambig_candidate_ioi) * 0.5)
-                self.period_cv = self.period_std / max(new_p, 1e-4)
-                self.iois.clear()
-                self.iois.extend([self.ambig_candidate_ioi, ioi])
-                self.pending_ambig = False
-                self.missed_this_gap = 0
-                self.next_expected_t = t_sec + new_p
+                self.lock_violations += 1
+                if self.lock_violations >= 2:
+                    self.periodic_locked = False
+                    self.lock_stage = "unlocked"
+                    self.provisional_confirm_count = 0
+                    self.iois.clear()
+                    self.pending_ambig = False
+                    self.missed_this_gap = 0
+                    self.lock_violations = 0
+                    self.auto_delocks += 1
+                    self.next_expected_t = None
+                else:
+                    self.expected_period = new_p
+                    self.period_std = max(0.02, abs(ioi - self.ambig_candidate_ioi) * 0.5)
+                    self.period_cv = self.period_std / max(new_p, 1e-4)
+                    self.iois.clear()
+                    self.iois.extend([self.ambig_candidate_ioi, ioi])
+                    self.pending_ambig = False
+                    self.missed_this_gap = 0
+                    self.next_expected_t = t_sec + new_p
                 return
 
             # Still ambiguous — update candidate
@@ -551,6 +566,7 @@ class AfferentTransducer:
             self.period_std = max(0.015, 0.85 * self.period_std + 0.15 * std)
             self.period_cv = cv
             self.missed_this_gap = 0
+            self.lock_violations = max(0, self.lock_violations - 1)
             self.next_expected_t = t_sec + self.expected_period
             return
 
